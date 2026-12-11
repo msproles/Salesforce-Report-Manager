@@ -26,22 +26,22 @@ Apex · Lightning Web Components · Lightning App · Salesforce Analytics REST A
 
 ## Install
 
-Not ready yet. Install steps will be added with the first release.
-
-One setup step is already documented: the connection that lets Apex call the Analytics API in your own org.
-See [docs/NAMED-CREDENTIAL-SETUP.md](docs/NAMED-CREDENTIAL-SETUP.md).
+Step-by-step install instructions are not written yet. In short: set up the connection that lets Apex call the
+Analytics API in your own org
+([docs/NAMED-CREDENTIAL-SETUP.md](docs/NAMED-CREDENTIAL-SETUP.md)), deploy `force-app` with the Salesforce CLI, and
+assign the `Report_Manager_Admin` permission set to the admins who will use it.
 
 ## Status
 
-In progress. The Report Manager app and its Find Unused Reports screen are built and tested. You can search for
-unused reports by time frame, folder and inactive creators. The delete service behind bulk delete is built and
-tested, but its screens are not, so for now the Delete button is switched off.
+Phase 1 works. You can search for unused reports by time frame, folder and inactive creators, then delete the ones
+you pick: preview, CSV backup, typed confirmation, and a results list. Deletes run 25 at a time with a progress
+bar and a Stop button. Moving reports and changing folder sharing are next.
 
-| Phase | What                              | Status                                             |
-| ----- | --------------------------------- | -------------------------------------------------- |
-| 1     | Find unused reports, bulk delete  | In progress: find screen done, delete screens next |
-| 2     | Bulk move reports between folders | Planned                                            |
-| 3     | Bulk change folder sharing        | Planned                                            |
+| Phase | What                              | Status                                  |
+| ----- | --------------------------------- | --------------------------------------- |
+| 1     | Find unused reports, bulk delete  | Done. Tested in a Developer Edition org |
+| 2     | Bulk move reports between folders | Planned                                 |
+| 3     | Bulk change folder sharing        | Planned                                 |
 
 Dashboards are a possible later addition.
 
