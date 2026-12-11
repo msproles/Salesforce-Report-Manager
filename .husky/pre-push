@@ -1,23 +1,33 @@
 #!/usr/bin/env sh
-# Runs Salesforce Code Analyzer before every push and keeps the latest report in docs/code-analyzer/.
-# If the report changed, commit it and push again. Blocks the push if there are Severity 1 findings.
+# Runs before every push:
+#   1. Salesforce Code Analyzer. Blocks the push on any Severity 1 or 2 finding.
+#      Refreshes the latest report in docs/code-analyzer/.
+#   2. Apex tests in the personal org. Blocks the push if coverage is under 95%.
 
 mkdir -p docs/code-analyzer
 
-sf code-analyzer run --workspace force-app --severity-threshold 1 \
+# On Windows (Git Bash), the `sf` shell wrapper returns exit code 1 even on success. Use sf.cmd there.
+SF=sf
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*) SF=sf.cmd ;;
+esac
+
+$SF code-analyzer run --workspace force-app --severity-threshold 2 \
   --output-file docs/code-analyzer/report.html \
   --output-file docs/code-analyzer/report.json
-STATUS=$?
+ANALYZER_STATUS=$?
+
+if [ $ANALYZER_STATUS -ne 0 ]; then
+  echo ""
+  echo "Code Analyzer found Severity 1 or 2 issues. They must be resolved before pushing."
+  exit $ANALYZER_STATUS
+fi
 
 if [ -n "$(git status --porcelain docs/code-analyzer)" ]; then
   echo ""
-  echo "Code Analyzer report was updated in docs/code-analyzer/."
-  echo "Update FINDINGS.md if needed, commit the report, then push again."
-  exit 1
+  echo "Note: the Code Analyzer report in docs/code-analyzer/ was refreshed (it changes on every run)."
+  echo "Commit it in your next change so the docs stay current. This does not block the push."
 fi
 
-if [ $STATUS -ne 0 ]; then
-  echo ""
-  echo "Code Analyzer found Severity 1 issues. Fix them, or explain them in docs/code-analyzer/FINDINGS.md."
-  exit $STATUS
-fi
+node scripts/check-apex-coverage.js
+exit $?

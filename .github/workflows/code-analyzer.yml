@@ -12,11 +12,17 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
+      - name: Install Salesforce CLI
+        run: npm install -g @salesforce/cli@latest
+
+      - name: Install Code Analyzer plugin
+        run: sf plugins install code-analyzer@latest
+
+      # Fails the run on any Severity 1 (critical) or Severity 2 (high) finding.
       - name: Run Salesforce Code Analyzer
         uses: forcedotcom/run-code-analyzer@v2
         with:
-          run-command: run
-          run-arguments: --workspace force-app --view detail --output-file code-analyzer-results.html --output-file code-analyzer-results.json
+          run-arguments: --workspace force-app --view detail --severity-threshold 2 --output-file code-analyzer-results.html --output-file code-analyzer-results.json
           results-artifact-name: code-analyzer-results
