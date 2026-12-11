@@ -3,7 +3,7 @@
   <flexiPageRegions>
     <itemInstances>
       <componentInstance>
-        <componentName>reportFinder</componentName>
+        <componentName>c:reportFinder</componentName>
         <identifier>c_reportFinder</identifier>
       </componentInstance>
     </itemInstances>
