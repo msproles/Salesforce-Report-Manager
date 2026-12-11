@@ -28,15 +28,18 @@ Apex · Lightning Web Components · Lightning App · Salesforce Analytics REST A
 
 Not ready yet. Install steps will be added with the first release.
 
+One setup step is already documented: the connection that lets Apex call the Analytics API in your own org.
+See [docs/NAMED-CREDENTIAL-SETUP.md](docs/NAMED-CREDENTIAL-SETUP.md).
+
 ## Status
 
 In progress. Planning is done and Phase 1 is next.
 
-| Phase | What | Status |
-|---|---|---|
-| 1 | Find unused reports, bulk delete | Next |
-| 2 | Bulk move reports between folders | Planned |
-| 3 | Bulk change folder sharing | Planned |
+| Phase | What                              | Status  |
+| ----- | --------------------------------- | ------- |
+| 1     | Find unused reports, bulk delete  | Next    |
+| 2     | Bulk move reports between folders | Planned |
+| 3     | Bulk change folder sharing        | Planned |
 
 Dashboards are a possible later addition.
 

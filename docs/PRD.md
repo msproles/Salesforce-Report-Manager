@@ -26,6 +26,7 @@ necessarily developers.
 ## 3. Goals and non-goals
 
 **Goals**
+
 - Let an admin find unused reports using a time frame they choose (for example, not run in 6 months).
 - Let an admin delete many reports at once, especially reports created by inactive users.
 - Let an admin move all the reports in a folder to another folder in one action.
@@ -33,6 +34,7 @@ necessarily developers.
 - Make destructive actions hard to do by accident.
 
 **Non-goals (for now)**
+
 - Dashboards. They are a later phase; version 1 is reports only.
 - Moving a folder underneath another folder (nested folder re-parenting).
 - Editing report contents, columns or filters.
@@ -42,11 +44,11 @@ necessarily developers.
 
 Each phase ships on its own, and the repo should always show something that works.
 
-| Phase | What ships |
-|---|---|
-| 1 | Find unused reports and bulk delete |
-| 2 | Bulk move reports between folders |
-| 3 | Bulk change folder sharing |
+| Phase | What ships                          |
+| ----- | ----------------------------------- |
+| 1     | Find unused reports and bulk delete |
+| 2     | Bulk move reports between folders   |
+| 3     | Bulk change folder sharing          |
 
 ## 5. Mockup rule
 
@@ -61,6 +63,7 @@ those phases.
 As an admin, I want to list reports I probably don't need, so I can decide what to clean up.
 
 Filters:
+
 - **Not run in the last N months.** Choices of 3, 6, 12 and 24, plus a custom number. Based on the report's last
   run date.
 - **Include reports that have never been run.** On by default.
@@ -68,12 +71,14 @@ Filters:
 - **Folder.** All folders, or one chosen folder.
 
 Results table:
+
 - Columns: report name, folder, created by (with an "inactive" label when it applies), last run date.
 - Sortable by any column. Each row has a checkbox, plus a select-all box.
 - Shows the total found and how many rows are selected.
 - Clicking a report name opens the report in a new tab, so an admin can double-check before deleting.
 
 Acceptance:
+
 - A report last run 7 months ago appears for "not run in 6 months" and does not appear for "not run in 12 months".
 - A report that has never been run appears only when "include never run" is on.
 - A report created by an inactive user appears when that filter is on, even if it ran recently.
@@ -85,6 +90,7 @@ Acceptance:
 As an admin, I want to delete the selected reports safely.
 
 Flow:
+
 1. **Preview.** A list of exactly what will be deleted, with a count.
 2. **Backup and confirm.** The admin downloads a CSV of the list (Id, name, folder, created by, last run). They
    then type the word DELETE to enable the confirm button. The CSV download is required before the confirm
@@ -93,6 +99,7 @@ Flow:
    same list as a CSV.
 
 Acceptance:
+
 - Nothing is deleted until the admin has downloaded the CSV and typed DELETE.
 - A failure on one report does not stop the others.
 - Deleted reports go to the Recycle Bin, where Salesforce allows it.
@@ -164,13 +171,13 @@ Report Manager ships as its own **Lightning app** so admins can find it in the A
 
 ## 9. Risks and open questions
 
-| Item | Plan |
-|---|---|
-| The Named Credential callout back to the same org may behave differently in a Developer Edition org | First task of Phase 1: a small proof, before any screens are built |
-| Reports in other people's private folders may not be visible to the admin running the tool | Check which permission is needed (for example View All Data) and document it |
-| Some report types or formats may not be deletable through the API | Test with a few types; show a clear failure reason in the results |
-| The "last run" date may not be updated by every kind of use (API runs, scheduled runs, embedded charts) | Confirm what the field covers and say so in the screen's help text |
-| Moving a report may break links someone saved | Warn in the preview; confirm what the API does |
+| Item                                                                                                    | Plan                                                                                                                                                                                                                                                              |
+| ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The Named Credential callout back to the same org may behave differently in a Developer Edition org     | Proven in a Developer Edition org: an Apex callout to the Analytics API through an OAuth client credentials Named Credential returned HTTP 200 (see [NAMED-CREDENTIAL-SETUP.md](NAMED-CREDENTIAL-SETUP.md)). Still to test: the same callout from a Queueable job |
+| Reports in other people's private folders may not be visible to the admin running the tool              | Check which permission is needed (for example View All Data) and document it                                                                                                                                                                                      |
+| Some report types or formats may not be deletable through the API                                       | Test with a few types; show a clear failure reason in the results                                                                                                                                                                                                 |
+| The "last run" date may not be updated by every kind of use (API runs, scheduled runs, embedded charts) | Confirm what the field covers and say so in the screen's help text                                                                                                                                                                                                |
+| Moving a report may break links someone saved                                                           | Warn in the preview; confirm what the API does                                                                                                                                                                                                                    |
 
 ## 10. Success measures
 

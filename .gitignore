@@ -46,3 +46,7 @@ $RECYCLE.BIN/
 **/__pycache__/
 **/.venv/
 **/venv/
+
+# Org-specific credential settings (contain the org web address). See docs/NAMED-CREDENTIAL-SETUP.md
+force-app/main/default/externalCredentials/
+force-app/main/default/namedCredentials/
