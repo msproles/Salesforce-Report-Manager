@@ -42,8 +42,10 @@ Dashboards are a possible later addition.
 
 ## Code quality
 
-Salesforce Code Analyzer runs before every push and on GitHub. The latest findings are in
-[docs/code-analyzer/FINDINGS.md](docs/code-analyzer/FINDINGS.md).
+Salesforce Code Analyzer runs before every push and on GitHub. Every critical and high finding must be resolved.
+The latest findings are in [docs/code-analyzer/FINDINGS.md](docs/code-analyzer/FINDINGS.md).
+
+Apex code coverage must be at least 95%, overall and for every class.
 
 ## About
 

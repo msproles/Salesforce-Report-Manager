@@ -14,13 +14,18 @@ Scope: `force-app/` (project scaffold only, no application code yet)
 
 No findings to track yet. Full reports from the latest run: [report.html](report.html) and [report.json](report.json).
 
-## How this works
+## Rules
 
-- Before every push, a git hook runs Code Analyzer and refreshes the report files in this folder. The push stops
-  if there are Severity 1 findings, or if the report changed and has not been committed.
+- **Every Severity 1 (critical) and Severity 2 (high) finding must be resolved.** They cannot be accepted or deferred.
+- Severity 3 to 5 findings are fixed when reasonable. Any left open are listed below with a reason.
+- Before every push, a git hook runs Code Analyzer and refreshes the report files in this folder. The push stops if
+  there are Severity 1 or 2 findings. The refreshed report is committed with the next change.
 - GitHub runs the same check on every push and pull request. Its report is attached to the workflow run.
-- Any Severity 1 or 2 finding is listed below with a status: fixed, accepted (with the reason), or deferred.
 
 ## Open Severity 1 and 2 findings
+
+None.
+
+## Open Severity 3 to 5 findings
 
 None.

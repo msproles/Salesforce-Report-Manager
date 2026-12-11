@@ -153,8 +153,14 @@ Report Manager ships as its own **Lightning app** so admins can find it in the A
 - **Large batches:** processed in a Queueable so one transaction does not hit the callout limit.
 - **Install:** SFDX source deploy for now. An unmanaged package link can come later.
 - **Tests:** Apex tests with callout mocks, and Jest tests for the LWCs.
-- **Code quality:** Salesforce Code Analyzer runs before every push and on GitHub. The latest findings are kept
-  in [`docs/code-analyzer/`](code-analyzer/).
+- **Code quality rules:**
+  - Salesforce Code Analyzer runs before every push and on GitHub. The latest findings are kept in
+    [`docs/code-analyzer/`](code-analyzer/).
+  - **Every Severity 1 (critical) and Severity 2 (high) finding must be resolved.** They cannot be accepted or
+    deferred. A push is blocked while any remain.
+  - **Apex code coverage must be at least 95%**, both overall and for each class. Tests are run in the personal
+    org before every push, and a result under 95% blocks the push. The GitHub check cannot run org tests, so
+    coverage is enforced locally and the latest result is kept in [`docs/test-coverage/`](test-coverage/).
 
 ## 9. Risks and open questions
 
@@ -171,7 +177,8 @@ Report Manager ships as its own **Lightning app** so admins can find it in the A
 - An admin can find, back up and delete 100 unused reports in under five minutes.
 - Phase 1 works end to end in the Developer Edition org, with Apex tests passing, and the Report Manager app
   opens from the App Launcher for a user with the permission set.
-- Code Analyzer shows no Severity 1 findings, and every Severity 2 finding is fixed or explained.
+- Code Analyzer shows no Severity 1 or Severity 2 findings.
+- Apex code coverage is at least 95% overall and for every class.
 
 ## 11. Out of scope for now / later ideas
 
