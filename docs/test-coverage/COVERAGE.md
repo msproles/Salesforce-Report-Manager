@@ -8,5 +8,5 @@ Tests run: 19, passing: 19, failing: 0
 
 | Class                  | Covered lines | Total lines | Coverage |
 | ---------------------- | ------------- | ----------- | -------- |
-| ReportFinderService    | 76            | 76          | 100%     |
+| ReportFinderService    | 83            | 83          | 100%     |
 | ReportFinderController | 11            | 11          | 100%     |

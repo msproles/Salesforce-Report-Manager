@@ -19,6 +19,8 @@ sharing). Requirements are in `docs/PRD.md`. Read it before building anything.
 - **Ask before pushing:** show the commit and push commands and wait for a yes.
 - **Plain writing:** short, clear sentences. No filler words like "leverage", "seamless" or "robust".
 - **Only real features:** do not describe anything in docs as built until it is built and tested.
+- **Check screens in the org:** Jest tests do not cover the app page. Components on a Lightning page are named
+  `c:componentName` (a bare name deploys but renders nothing). After deploying a screen, have Michael open it.
 - **No secrets:** never commit credentials, tokens or auth URLs.
 
 ## Commands
@@ -27,6 +29,8 @@ sharing). Requirements are in `docs/PRD.md`. Read it before building anything.
 sf project deploy start --source-dir force-app --target-org SprolesDev
 sf apex run test --test-level RunLocalTests --code-coverage --target-org SprolesDev
 sf code-analyzer run --workspace force-app --severity-threshold 2
+npm run lint         # screen code
+npm run test:unit    # screen (Jest) tests
 npm install          # one time, turns on the pre-push hook
 ```
 
