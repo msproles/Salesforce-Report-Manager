@@ -104,8 +104,12 @@ Acceptance:
 
 - Nothing is deleted until the admin has downloaded the CSV and typed DELETE.
 - A failure on one report does not stop the others.
-- Deleted reports go to the Recycle Bin, where Salesforce allows it.
-- Selecting more than 200 reports in one run is handled in the background, with progress shown.
+- Deleted reports go to the Recycle Bin (checked in a Developer Edition org), where they can be restored.
+- Reports are deleted in batches of 25, sent one after another from the screen. A progress bar shows how far it
+  has got, and a Stop button halts after the current batch. Reports not yet processed are listed as "not deleted
+  (stopped)". The page must stay open until it finishes.
+- Only reports the signed-in admin can see are deleted, even though the delete call itself runs as the credential's
+  user.
 - Cancelling at any point before confirm changes nothing.
 
 ### Phase 2: Bulk move
@@ -159,7 +163,9 @@ Report Manager ships as its own **Lightning app** so admins can find it in the A
   - Delete: `DELETE /services/data/vXX.X/analytics/reports/{id}`
   - Move: `PATCH /services/data/vXX.X/analytics/reports/{id}` with a new folder
   - Share: the Analytics folders sharing endpoints
-- **Large batches:** processed in a Queueable so one transaction does not hit the callout limit.
+- **Large batches:** the screen sends reports in batches of 25, one call after another. That keeps every call far
+  below the callout limit, shows real progress, and lets the admin stop. There is no background job to lose
+  track of. The trade-off is that closing the page mid-run stops the run, and the results list shows what was left.
 - **Install:** SFDX source deploy for now. An unmanaged package link can come later.
 - **Tests:** Apex tests with callout mocks, and Jest tests for the LWCs.
 - **Code quality rules:**
@@ -173,13 +179,13 @@ Report Manager ships as its own **Lightning app** so admins can find it in the A
 
 ## 9. Risks and open questions
 
-| Item                                                                                                    | Plan                                                                                                                                                                                                                                                                                                    |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The Named Credential callout back to the same org may behave differently in a Developer Edition org     | Spike done, see [SPIKE.md](SPIKE.md). Proven in a Developer Edition org: an Apex callout to the Analytics API through an OAuth client credentials Named Credential returned HTTP 200 (see [NAMED-CREDENTIAL-SETUP.md](NAMED-CREDENTIAL-SETUP.md)). Still to test: the same callout from a Queueable job |
-| Reports in other people's private folders may not be visible to the admin running the tool              | Check which permission is needed (for example View All Data) and document it                                                                                                                                                                                                                            |
-| Some report types or formats may not be deletable through the API                                       | Test with a few types; show a clear failure reason in the results                                                                                                                                                                                                                                       |
-| The "last run" date may not be updated by every kind of use (API runs, scheduled runs, embedded charts) | Confirm what the field covers and say so in the screen's help text                                                                                                                                                                                                                                      |
-| Moving a report may break links someone saved                                                           | Warn in the preview; confirm what the API does                                                                                                                                                                                                                                                          |
+| Item                                                                                                    | Plan                                                                                                                                                                                                                                                                                                                                                                            |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The Named Credential callout back to the same org may behave differently in a Developer Edition org     | Spike done, see [SPIKE.md](SPIKE.md). Proven in a Developer Edition org: an Apex callout to the Analytics API through an OAuth client credentials Named Credential returned HTTP 200 (see [NAMED-CREDENTIAL-SETUP.md](NAMED-CREDENTIAL-SETUP.md)). A real delete through it also worked, and a made-up report id produced a clear "not found" result without affecting the rest |
+| Reports in other people's private folders may not be visible to the admin running the tool              | Check which permission is needed (for example View All Data) and document it                                                                                                                                                                                                                                                                                                    |
+| Some report types or formats may not be deletable through the API                                       | Test with a few types; show a clear failure reason in the results                                                                                                                                                                                                                                                                                                               |
+| The "last run" date may not be updated by every kind of use (API runs, scheduled runs, embedded charts) | Confirm what the field covers and say so in the screen's help text                                                                                                                                                                                                                                                                                                              |
+| Moving a report may break links someone saved                                                           | Warn in the preview; confirm what the API does                                                                                                                                                                                                                                                                                                                                  |
 
 ## 10. Success measures
 

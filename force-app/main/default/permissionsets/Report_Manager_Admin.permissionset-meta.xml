@@ -7,6 +7,10 @@
         <visible>true</visible>
     </applicationVisibilities>
     <classAccesses>
+        <apexClass>ReportDeleteController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
         <apexClass>ReportFinderController</apexClass>
         <enabled>true</enabled>
     </classAccesses>

@@ -31,6 +31,7 @@ sf apex run test --test-level RunLocalTests --code-coverage --target-org Sproles
 sf code-analyzer run --workspace force-app --severity-threshold 2
 npm run lint         # screen code
 npm run test:unit    # screen (Jest) tests
+sf project deploy start --source-dir test-data --target-org SprolesDev   # disposable test reports
 npm install          # one time, turns on the pre-push hook
 ```
 
