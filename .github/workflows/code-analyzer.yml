@@ -1,0 +1,22 @@
+name: Code Analyzer
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run Salesforce Code Analyzer
+        uses: forcedotcom/run-code-analyzer@v2
+        with:
+          run-command: run
+          run-arguments: --workspace force-app --view detail --output-file code-analyzer-results.html --output-file code-analyzer-results.json
+          results-artifact-name: code-analyzer-results

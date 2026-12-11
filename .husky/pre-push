@@ -1,0 +1,23 @@
+#!/usr/bin/env sh
+# Runs Salesforce Code Analyzer before every push and keeps the latest report in docs/code-analyzer/.
+# If the report changed, commit it and push again. Blocks the push if there are Severity 1 findings.
+
+mkdir -p docs/code-analyzer
+
+sf code-analyzer run --workspace force-app --severity-threshold 1 \
+  --output-file docs/code-analyzer/report.html \
+  --output-file docs/code-analyzer/report.json
+STATUS=$?
+
+if [ -n "$(git status --porcelain docs/code-analyzer)" ]; then
+  echo ""
+  echo "Code Analyzer report was updated in docs/code-analyzer/."
+  echo "Update FINDINGS.md if needed, commit the report, then push again."
+  exit 1
+fi
+
+if [ $STATUS -ne 0 ]; then
+  echo ""
+  echo "Code Analyzer found Severity 1 issues. Fix them, or explain them in docs/code-analyzer/FINDINGS.md."
+  exit $STATUS
+fi

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: Find unused reports (Phase 1a)</title>
+<style>
+  :root { --blue:#0176d3; --border:#dddbda; --text:#181818; --muted:#5c5c5c; --bg:#f3f3f3; --warn:#c23934; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Arial,sans-serif; font-size:14px; color:var(--text); background:var(--bg); }
+  .note { background:#fff8e1; border-bottom:1px solid #f1d98c; padding:8px 16px; font-size:12px; color:#6b5400; }
+  .header { background:#fff; border-bottom:1px solid var(--border); padding:14px 20px; }
+  .header small { color:var(--muted); text-transform:uppercase; letter-spacing:.05em; font-size:11px; }
+  .header h1 { margin:2px 0 0; font-size:20px; }
+  .page { padding:16px 20px; max-width:1100px; }
+  .card { background:#fff; border:1px solid var(--border); border-radius:4px; margin-bottom:16px; }
+  .card h2 { margin:0; padding:12px 16px; font-size:15px; border-bottom:1px solid var(--border); }
+  .card .body { padding:16px; }
+  .filters { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; align-items:end; }
+  label.l { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; }
+  select, input[type=number] { width:100%; padding:7px 8px; border:1px solid var(--border); border-radius:4px; font-size:14px; background:#fff; }
+  .check { display:flex; align-items:center; gap:8px; padding-bottom:7px; }
+  .actions { margin-top:16px; display:flex; gap:8px; }
+  button { padding:8px 16px; border-radius:4px; border:1px solid var(--border); background:#fff; color:var(--blue); font-size:14px; cursor:pointer; }
+  button.primary { background:var(--blue); border-color:var(--blue); color:#fff; }
+  button.danger { background:var(--warn); border-color:var(--warn); color:#fff; }
+  .toolbar { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid var(--border); }
+  .toolbar .count { color:var(--muted); }
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); background:#fafaf9; padding:8px 12px; border-bottom:1px solid var(--border); }
+  th.sort::after { content:" \25B2"; font-size:9px; }
+  td { padding:9px 12px; border-bottom:1px solid #eee; }
+  tr.sel td { background:#eef4ff; }
+  a { color:var(--blue); text-decoration:none; }
+  .badge { display:inline-block; font-size:11px; padding:1px 8px; border-radius:10px; background:#fde8e7; color:var(--warn); margin-left:6px; }
+  .never { color:var(--muted); font-style:italic; }
+  .scope { font-size:12px; color:var(--muted); padding:10px 16px; }
+</style>
+</head>
+<body>
+<div class="note">MOCKUP ONLY: static page with sample data. Nothing here is connected to a Salesforce org. Names and dates are made up.</div>
+<div class="header"><small>Report Manager</small><h1>Find unused reports</h1></div>
+<div class="page">
+
+  <div class="card">
+    <h2>Filters</h2>
+    <div class="body">
+      <div class="filters">
+        <div>
+          <label class="l">Not run in the last</label>
+          <select><option>3 months</option><option selected>6 months</option><option>12 months</option><option>24 months</option><option>Custom...</option></select>
+        </div>
+        <div>
+          <label class="l">Folder</label>
+          <select><option selected>All folders</option><option>Sales Reports</option><option>Service Reports</option><option>Archive 2022</option></select>
+        </div>
+        <div class="check"><input type="checkbox" id="never" checked><label for="never">Include reports never run</label></div>
+        <div class="check"><input type="checkbox" id="inactive"><label for="inactive">Created by an inactive user</label></div>
+      </div>
+      <div class="actions"><button class="primary">Find reports</button><button>Reset</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="toolbar">
+      <div><strong>8 reports found</strong> <span class="count">&middot; 3 selected</span></div>
+      <div><button class="danger">Delete selected (3)</button></div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:36px"><input type="checkbox"></th>
+          <th>Report name</th>
+          <th>Folder</th>
+          <th>Created by</th>
+          <th class="sort">Last run</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="sel"><td><input type="checkbox" checked></td><td><a href="#">Old Pipeline by Region</a></td><td>Sales Reports</td><td>Jordan Lee<span class="badge">inactive</span></td><td>Mar 3, 2025</td></tr>
+        <tr class="sel"><td><input type="checkbox" checked></td><td><a href="#">Case Backlog Test 2</a></td><td>Service Reports</td><td>Sam Patel</td><td class="never">Never run</td></tr>
+        <tr class="sel"><td><input type="checkbox" checked></td><td><a href="#">Q2 Forecast (copy)</a></td><td>Sales Reports</td><td>Jordan Lee<span class="badge">inactive</span></td><td>May 14, 2025</td></tr>
+        <tr><td><input type="checkbox"></td><td><a href="#">Leads by Source 2022</a></td><td>Archive 2022</td><td>Riley Chen</td><td>Jun 20, 2025</td></tr>
+        <tr><td><input type="checkbox"></td><td><a href="#">Open Cases by Owner</a></td><td>Service Reports</td><td>Sam Patel</td><td>Jul 8, 2025</td></tr>
+        <tr><td><input type="checkbox"></td><td><a href="#">Accounts Missing Phone</a></td><td>Sales Reports</td><td>Riley Chen</td><td class="never">Never run</td></tr>
+        <tr><td><input type="checkbox"></td><td><a href="#">Renewals Next Quarter</a></td><td>Sales Reports</td><td>Alex Rivera<span class="badge">inactive</span></td><td>Jul 29, 2025</td></tr>
+        <tr><td><input type="checkbox"></td><td><a href="#">Contacts No Email</a></td><td>Archive 2022</td><td>Alex Rivera<span class="badge">inactive</span></td><td>Aug 2, 2025</td></tr>
+      </tbody>
+    </table>
+    <div class="scope">Showing reports you have access to. Last run date may not include runs from schedules or the API. Report names open in a new tab.</div>
+  </div>
+
+</div>
+</body>
+</html>
