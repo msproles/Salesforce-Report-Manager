@@ -27,6 +27,8 @@ sharing). Requirements are in `docs/PRD.md`. Read it before building anything.
 sf project deploy start --source-dir force-app --target-org SprolesDev
 sf apex run test --test-level RunLocalTests --code-coverage --target-org SprolesDev
 sf code-analyzer run --workspace force-app --severity-threshold 2
+npm run lint         # screen code
+npm run test:unit    # screen (Jest) tests
 npm install          # one time, turns on the pre-push hook
 ```
 

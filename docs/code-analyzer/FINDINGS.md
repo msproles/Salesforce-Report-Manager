@@ -2,7 +2,7 @@
 
 Latest run: 2026-12-11
 Tool: Salesforce Code Analyzer (`sf code-analyzer`) 5.17.0
-Scope: `force-app/` (Apex find service, controller, and their tests)
+Scope: `force-app/` (Apex find service and controller, the Find Unused Reports screen, and their tests)
 
 | Severity     | Count |
 | ------------ | ----- |

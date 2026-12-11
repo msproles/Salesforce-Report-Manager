@@ -2,7 +2,8 @@
 # Runs before every push:
 #   1. Salesforce Code Analyzer. Blocks the push on any Severity 1 or 2 finding.
 #      Refreshes the latest report in docs/code-analyzer/.
-#   2. Apex tests in the personal org. Blocks the push if coverage is under 95%.
+#   2. Lint and Jest tests for the screens.
+#   3. Apex tests in the personal org. Blocks the push if coverage is under 95%.
 
 mkdir -p docs/code-analyzer
 
@@ -27,6 +28,12 @@ if [ -n "$(git status --porcelain docs/code-analyzer)" ]; then
   echo ""
   echo "Note: the Code Analyzer report in docs/code-analyzer/ was refreshed (it changes on every run)."
   echo "Commit it in your next change so the docs stay current. This does not block the push."
+fi
+
+if ! npm run lint --silent || ! npm run test:unit --silent; then
+  echo ""
+  echo "Screen lint or Jest tests failed. Fix them before pushing."
+  exit 1
 fi
 
 node scripts/check-apex-coverage.js
