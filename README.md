@@ -33,13 +33,14 @@ See [docs/NAMED-CREDENTIAL-SETUP.md](docs/NAMED-CREDENTIAL-SETUP.md).
 
 ## Status
 
-In progress. Planning is done and Phase 1 is next.
+In progress. Phase 1 has started: the search for unused reports works behind the scenes (tested, 100% Apex
+coverage). The screens and bulk delete are next, so there is nothing to use yet.
 
-| Phase | What                              | Status  |
-| ----- | --------------------------------- | ------- |
-| 1     | Find unused reports, bulk delete  | Next    |
-| 2     | Bulk move reports between folders | Planned |
-| 3     | Bulk change folder sharing        | Planned |
+| Phase | What                              | Status                           |
+| ----- | --------------------------------- | -------------------------------- |
+| 1     | Find unused reports, bulk delete  | In progress: search service done |
+| 2     | Bulk move reports between folders | Planned                          |
+| 3     | Bulk change folder sharing        | Planned                          |
 
 Dashboards are a possible later addition.
 

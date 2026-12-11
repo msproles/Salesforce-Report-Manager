@@ -2,17 +2,17 @@
 
 Latest run: 2026-12-11
 Tool: Salesforce Code Analyzer (`sf code-analyzer`) 5.17.0
-Scope: `force-app/` (project scaffold only, no application code yet)
+Scope: `force-app/` (Apex find service, controller, and their tests)
 
-| Severity | Count |
-|---|---|
-| 1 (critical) | 0 |
-| 2 (high) | 0 |
-| 3 (moderate) | 0 |
-| 4 (low) | 0 |
-| 5 (info) | 0 |
+| Severity     | Count |
+| ------------ | ----- |
+| 1 (critical) | 0     |
+| 2 (high)     | 0     |
+| 3 (moderate) | 0     |
+| 4 (low)      | 19    |
+| 5 (info)     | 0     |
 
-No findings to track yet. Full reports from the latest run: [report.html](report.html) and [report.json](report.json).
+Full reports from the latest run: [report.html](report.html) and [report.json](report.json).
 
 ## Rules
 
@@ -28,4 +28,12 @@ None.
 
 ## Open Severity 3 to 5 findings
 
-None.
+| Rule                                 | Count | Where                                                   | Reason left open                                                                                                                                                                                                                                              |
+| ------------------------------------ | ----- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ApexUnitTestClassShouldHaveRunAs (4) | 19    | `ReportFinderServiceTest`, `ReportFinderControllerTest` | These tests check query building and result mapping, which do not depend on who runs them. Wrapping each in `System.runAs` would only satisfy the rule. A real test that runs as a non-admin user with the permission set will be added with the screen work. |
+
+## Fixed in this change
+
+- Controller method with four parameters, two of them Boolean: replaced by one `Filter` object.
+- Field declared after methods, one over-complex query builder, hard-coded Ids in tests, a five-parameter test
+  helper, and missing doc comments.

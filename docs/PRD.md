@@ -64,8 +64,8 @@ As an admin, I want to list reports I probably don't need, so I can decide what 
 
 Filters:
 
-- **Not run in the last N months.** Choices of 3, 6, 12 and 24, plus a custom number. Based on the report's last
-  run date.
+- **Not run in the last N months.** Choices of 3, 6, 12 and 24, a custom number, or **Any time** (no date filter).
+  Based on the report's last run date.
 - **Include reports that have never been run.** On by default.
 - **Created by an inactive user.** Off by default.
 - **Folder.** All folders, or one chosen folder.
@@ -81,8 +81,10 @@ Acceptance:
 
 - A report last run 7 months ago appears for "not run in 6 months" and does not appear for "not run in 12 months".
 - A report that has never been run appears only when "include never run" is on.
-- A report created by an inactive user appears when that filter is on, even if it ran recently.
-- Filters combine (all must match).
+- With the time frame set to Any time, turning on "created by an inactive user" lists every report from inactive
+  users, even ones that ran recently.
+- Filters combine (all must match). With a time frame chosen, an inactive user's report that ran recently does not
+  appear.
 - Results are limited to what the admin is allowed to see, and the screen says so.
 
 ### Phase 1b: Bulk delete
