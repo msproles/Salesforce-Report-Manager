@@ -2,14 +2,14 @@
 
 Latest run: 2026-12-11
 Tool: Salesforce Code Analyzer (`sf code-analyzer`) 5.17.0
-Scope: `force-app/` (Apex find service and controller, the Find Unused Reports screen, and their tests)
+Scope: `force-app/` (Apex find and delete services and controllers, the Find Unused Reports screen, and their tests)
 
 | Severity     | Count |
 | ------------ | ----- |
 | 1 (critical) | 0     |
 | 2 (high)     | 0     |
 | 3 (moderate) | 0     |
-| 4 (low)      | 19    |
+| 4 (low)      | 34    |
 | 5 (info)     | 0     |
 
 Full reports from the latest run: [report.html](report.html) and [report.json](report.json).
@@ -28,12 +28,11 @@ None.
 
 ## Open Severity 3 to 5 findings
 
-| Rule                                 | Count | Where                                                   | Reason left open                                                                                                                                                                                                                                              |
-| ------------------------------------ | ----- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ApexUnitTestClassShouldHaveRunAs (4) | 19    | `ReportFinderServiceTest`, `ReportFinderControllerTest` | These tests check query building and result mapping, which do not depend on who runs them. Wrapping each in `System.runAs` would only satisfy the rule. A real test that runs as a non-admin user with the permission set will be added with the screen work. |
+| Rule                                 | Count | Where                                                                                                            | Reason left open                                                                                                                                                                                                                                                                                                                   |
+| ------------------------------------ | ----- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ApexUnitTestClassShouldHaveRunAs (4) | 34    | `ReportFinderServiceTest`, `ReportFinderControllerTest`, `ReportDeleteServiceTest`, `ReportDeleteControllerTest` | These tests check query building, result mapping and the delete call with a fake Salesforce response. None depend on who runs them. Wrapping each in `System.runAs` would only satisfy the rule. A test that runs as a non-admin user with the permission set is still to do, and needs real reports and folders to be meaningful. |
 
-## Fixed in this change
+## Fixed in the latest change
 
-- Controller method with four parameters, two of them Boolean: replaced by one `Filter` object.
-- Field declared after methods, one over-complex query builder, hard-coded Ids in tests, a five-parameter test
-  helper, and missing doc comments.
+- Delete service: a four-parameter helper, an over-nested error parser, one over-complex validation method, and
+  missing doc comments on test mocks.

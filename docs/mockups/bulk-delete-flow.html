@@ -1,115 +1,518 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mockup: Bulk delete flow (Phase 1b)</title>
-<style>
-  :root { --blue:#0176d3; --border:#dddbda; --text:#181818; --muted:#5c5c5c; --bg:#f3f3f3; --warn:#c23934; --ok:#2e844a; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,"Segoe UI",Arial,sans-serif; font-size:14px; color:var(--text); background:var(--bg); }
-  .note { background:#fff8e1; border-bottom:1px solid #f1d98c; padding:8px 16px; font-size:12px; color:#6b5400; }
-  .header { background:#fff; border-bottom:1px solid var(--border); padding:14px 20px; }
-  .header small { color:var(--muted); text-transform:uppercase; letter-spacing:.05em; font-size:11px; }
-  .header h1 { margin:2px 0 0; font-size:20px; }
-  .page { padding:16px 20px; max-width:900px; }
-  .steps { display:flex; gap:8px; margin-bottom:16px; }
-  .step { flex:1; padding:10px 12px; background:#fff; border:1px solid var(--border); border-radius:4px; color:var(--muted); cursor:pointer; }
-  .step.active { border-color:var(--blue); color:var(--blue); font-weight:600; }
-  .card { background:#fff; border:1px solid var(--border); border-radius:4px; }
-  .card h2 { margin:0; padding:12px 16px; font-size:15px; border-bottom:1px solid var(--border); }
-  .body { padding:16px; }
-  .panel { display:none; } .panel.active { display:block; }
-  table { width:100%; border-collapse:collapse; margin-top:8px; }
-  th { text-align:left; font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); background:#fafaf9; padding:8px 12px; border-bottom:1px solid var(--border); }
-  td { padding:9px 12px; border-bottom:1px solid #eee; }
-  .warn { background:#fef1f0; border:1px solid #f3b8b5; color:#7a1f1b; padding:10px 14px; border-radius:4px; margin-bottom:12px; }
-  .row { display:flex; gap:8px; align-items:center; margin-top:16px; }
-  button { padding:8px 16px; border-radius:4px; border:1px solid var(--border); background:#fff; color:var(--blue); font-size:14px; cursor:pointer; }
-  button.primary { background:var(--blue); border-color:var(--blue); color:#fff; }
-  button.danger { background:var(--warn); border-color:var(--warn); color:#fff; }
-  button[disabled] { opacity:.45; cursor:not-allowed; }
-  input[type=text] { padding:7px 8px; border:1px solid var(--border); border-radius:4px; font-size:14px; width:160px; }
-  .ok { color:var(--ok); font-weight:600; } .fail { color:var(--warn); font-weight:600; }
-  .check { color:var(--ok); }
-  .muted { color:var(--muted); font-size:12px; }
-  .bar { height:8px; background:#e5e5e5; border-radius:4px; overflow:hidden; margin:8px 0 4px; }
-  .bar div { height:100%; width:100%; background:var(--ok); }
-</style>
-</head>
-<body>
-<div class="note">MOCKUP ONLY: static page with sample data. Click the three steps to move between screens. Nothing is connected to a Salesforce org.</div>
-<div class="header"><small>Report Manager</small><h1>Delete reports</h1></div>
-<div class="page">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mockup: Bulk delete flow (Phase 1b)</title>
+    <style>
+      :root {
+        --blue: #0176d3;
+        --border: #dddbda;
+        --text: #181818;
+        --muted: #5c5c5c;
+        --bg: #f3f3f3;
+        --warn: #c23934;
+        --ok: #2e844a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+        font-size: 14px;
+        color: var(--text);
+        background: var(--bg);
+      }
+      .note {
+        background: #fff8e1;
+        border-bottom: 1px solid #f1d98c;
+        padding: 8px 16px;
+        font-size: 12px;
+        color: #6b5400;
+      }
+      .header {
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+        padding: 14px 20px;
+      }
+      .header small {
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: 11px;
+      }
+      .header h1 {
+        margin: 2px 0 0;
+        font-size: 20px;
+      }
+      .page {
+        padding: 16px 20px;
+        max-width: 900px;
+      }
+      .steps {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .step {
+        flex: 1;
+        padding: 10px 12px;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        color: var(--muted);
+        cursor: pointer;
+      }
+      .step.active {
+        border-color: var(--blue);
+        color: var(--blue);
+        font-weight: 600;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+      }
+      .card h2 {
+        margin: 0;
+        padding: 12px 16px;
+        font-size: 15px;
+        border-bottom: 1px solid var(--border);
+      }
+      .body {
+        padding: 16px;
+      }
+      .panel {
+        display: none;
+      }
+      .panel.active {
+        display: block;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 8px;
+      }
+      th {
+        text-align: left;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        background: #fafaf9;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      td {
+        padding: 9px 12px;
+        border-bottom: 1px solid #eee;
+      }
+      .warn {
+        background: #fef1f0;
+        border: 1px solid #f3b8b5;
+        color: #7a1f1b;
+        padding: 10px 14px;
+        border-radius: 4px;
+        margin-bottom: 12px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-top: 16px;
+      }
+      button {
+        padding: 8px 16px;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+        background: #fff;
+        color: var(--blue);
+        font-size: 14px;
+        cursor: pointer;
+      }
+      button.primary {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: #fff;
+      }
+      button.danger {
+        background: var(--warn);
+        border-color: var(--warn);
+        color: #fff;
+      }
+      button[disabled] {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      input[type="text"] {
+        padding: 7px 8px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        font-size: 14px;
+        width: 160px;
+      }
+      .ok {
+        color: var(--ok);
+        font-weight: 600;
+      }
+      .fail {
+        color: var(--warn);
+        font-weight: 600;
+      }
+      .check {
+        color: var(--ok);
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .bar {
+        height: 8px;
+        background: #e5e5e5;
+        border-radius: 4px;
+        overflow: hidden;
+        margin: 8px 0 4px;
+      }
+      .bar div {
+        height: 100%;
+        width: 100%;
+        background: var(--ok);
+      }
+      .bar.blue div {
+        background: var(--blue);
+      }
+      .bar.amber div {
+        background: #b45309;
+      }
+      .states {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+      .states a {
+        color: var(--blue);
+        cursor: pointer;
+        margin: 0 6px;
+        text-decoration: underline;
+      }
+      .states a.on {
+        font-weight: 700;
+        text-decoration: none;
+        color: var(--text);
+      }
+      .wait td {
+        color: var(--muted);
+      }
+      .sub {
+        display: none;
+      }
+      .sub.active {
+        display: block;
+      }
+      button.secondary[disabled] {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="note">
+      MOCKUP ONLY: static page with sample data. Click the three steps to move
+      between screens. Nothing is connected to a Salesforce org.<br /><strong
+        >New since the last approval:</strong
+      >
+      step 3 now has three states, Running (progress bar and a Stop button),
+      Finished, and Stopped. Use the links at the top of step 3 to switch
+      between them.
+    </div>
+    <div class="header">
+      <small>Report Manager</small>
+      <h1>Delete reports</h1>
+    </div>
+    <div class="page">
+      <div class="steps">
+        <div class="step active" data-step="1">1. Preview</div>
+        <div class="step" data-step="2">2. Back up and confirm</div>
+        <div class="step" data-step="3">3. Results</div>
+      </div>
 
-  <div class="steps">
-    <div class="step active" data-step="1">1. Preview</div>
-    <div class="step" data-step="2">2. Back up and confirm</div>
-    <div class="step" data-step="3">3. Results</div>
-  </div>
+      <div class="panel active" id="p1">
+        <div class="card">
+          <h2>You are about to delete 3 reports</h2>
+          <div class="body">
+            <div class="warn">
+              Deleted reports go to the Recycle Bin where Salesforce allows it,
+              but you should not count on getting them back.
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Report name</th>
+                  <th>Folder</th>
+                  <th>Created by</th>
+                  <th>Last run</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Old Pipeline by Region</td>
+                  <td>Sales Reports</td>
+                  <td>Jordan Lee (inactive)</td>
+                  <td>Mar 3, 2025</td>
+                </tr>
+                <tr>
+                  <td>Case Backlog Test 2</td>
+                  <td>Service Reports</td>
+                  <td>Sam Patel</td>
+                  <td>Never run</td>
+                </tr>
+                <tr>
+                  <td>Q2 Forecast (copy)</td>
+                  <td>Sales Reports</td>
+                  <td>Jordan Lee (inactive)</td>
+                  <td>May 14, 2025</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="row">
+              <button>Back to list</button
+              ><button class="primary" onclick="go(2)">Continue</button>
+            </div>
+          </div>
+        </div>
+      </div>
 
-  <div class="panel active" id="p1">
-    <div class="card">
-      <h2>You are about to delete 3 reports</h2>
-      <div class="body">
-        <div class="warn">Deleted reports go to the Recycle Bin where Salesforce allows it, but you should not count on getting them back.</div>
-        <table>
-          <thead><tr><th>Report name</th><th>Folder</th><th>Created by</th><th>Last run</th></tr></thead>
-          <tbody>
-            <tr><td>Old Pipeline by Region</td><td>Sales Reports</td><td>Jordan Lee (inactive)</td><td>Mar 3, 2025</td></tr>
-            <tr><td>Case Backlog Test 2</td><td>Service Reports</td><td>Sam Patel</td><td>Never run</td></tr>
-            <tr><td>Q2 Forecast (copy)</td><td>Sales Reports</td><td>Jordan Lee (inactive)</td><td>May 14, 2025</td></tr>
-          </tbody>
-        </table>
-        <div class="row"><button>Back to list</button><button class="primary" onclick="go(2)">Continue</button></div>
+      <div class="panel" id="p2">
+        <div class="card">
+          <h2>Back up and confirm</h2>
+          <div class="body">
+            <p>
+              <strong>Step A.</strong> Download a CSV of the 3 reports. The
+              confirm button stays off until you do.
+            </p>
+            <div class="row" style="margin-top: 8px">
+              <button class="primary" id="dl" onclick="dl()">
+                Download backup CSV</button
+              ><span id="dlok" class="check" style="display: none"
+                >&#10003; Downloaded: report-backup-2025-12-11.csv</span
+              >
+            </div>
+            <p style="margin-top: 24px">
+              <strong>Step B.</strong> Type <strong>DELETE</strong> to confirm.
+            </p>
+            <div class="row" style="margin-top: 8px">
+              <input
+                type="text"
+                id="typed"
+                placeholder="Type DELETE"
+                oninput="chk()"
+              />
+            </div>
+            <div class="row" style="margin-top: 24px">
+              <button onclick="go(1)">Back</button
+              ><button class="danger" id="confirm" disabled onclick="go(3)">
+                Delete 3 reports
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="p3">
+        <div class="card">
+          <h2>Results</h2>
+          <div class="body">
+            <div class="states">
+              Mockup only, show state:
+              <a id="s-run" onclick="st('run')">Running</a>|<a
+                id="s-fin"
+                class="on"
+                onclick="st('fin')"
+                >Finished</a
+              >|<a id="s-stop" onclick="st('stop')">Stopped</a>
+            </div>
+
+            <div class="sub" id="sub-run">
+              <div><strong>Deleting reports... 25 of 60 processed</strong></div>
+              <div class="bar blue"><div style="width: 42%"></div></div>
+              <div class="muted">
+                23 deleted, 2 failed so far. Reports are deleted 25 at a time.
+                Keep this page open until it finishes.
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Report name</th>
+                    <th>Result</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Old Pipeline by Region</td>
+                    <td class="ok">Deleted</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Case Backlog Test 2</td>
+                    <td class="ok">Deleted</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Q2 Forecast (copy)</td>
+                    <td class="fail">Failed</td>
+                    <td>
+                      Sample reason: you do not have access to this report's
+                      folder.
+                    </td>
+                  </tr>
+                  <tr class="wait">
+                    <td>Leads by Source 2022</td>
+                    <td>Waiting</td>
+                    <td></td>
+                  </tr>
+                  <tr class="wait">
+                    <td>Contacts No Email</td>
+                    <td>Waiting</td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="row">
+                <button class="danger" onclick="st('stop')">
+                  Stop after this batch</button
+                ><button class="secondary" disabled>
+                  Download results CSV
+                </button>
+              </div>
+            </div>
+
+            <div class="sub active" id="sub-fin">
+              <div><strong>2 deleted, 1 failed</strong></div>
+              <div class="bar"><div style="width: 100%"></div></div>
+              <div class="muted">3 of 3 processed</div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Report name</th>
+                    <th>Result</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Old Pipeline by Region</td>
+                    <td class="ok">Deleted</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Case Backlog Test 2</td>
+                    <td class="ok">Deleted</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Q2 Forecast (copy)</td>
+                    <td class="fail">Failed</td>
+                    <td>
+                      Sample reason: you do not have access to this report's
+                      folder.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="row">
+                <button>Download results CSV</button
+                ><button class="primary">Back to Find reports</button>
+              </div>
+            </div>
+
+            <div class="sub" id="sub-stop">
+              <div>
+                <strong>Stopped. 23 deleted, 2 failed, 35 not deleted</strong>
+              </div>
+              <div class="bar amber"><div style="width: 42%"></div></div>
+              <div class="muted">
+                25 of 60 processed before you stopped. The reports that were not
+                processed are still there.
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Report name</th>
+                    <th>Result</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Old Pipeline by Region</td>
+                    <td class="ok">Deleted</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Q2 Forecast (copy)</td>
+                    <td class="fail">Failed</td>
+                    <td>
+                      Sample reason: you do not have access to this report's
+                      folder.
+                    </td>
+                  </tr>
+                  <tr class="wait">
+                    <td>Leads by Source 2022</td>
+                    <td>Not deleted (stopped)</td>
+                    <td></td>
+                  </tr>
+                  <tr class="wait">
+                    <td>Contacts No Email</td>
+                    <td>Not deleted (stopped)</td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="row">
+                <button>Download results CSV</button
+                ><button class="primary">Back to Find reports</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-
-  <div class="panel" id="p2">
-    <div class="card">
-      <h2>Back up and confirm</h2>
-      <div class="body">
-        <p><strong>Step A.</strong> Download a CSV of the 3 reports. The confirm button stays off until you do.</p>
-        <div class="row" style="margin-top:8px"><button class="primary" id="dl" onclick="dl()">Download backup CSV</button><span id="dlok" class="check" style="display:none">&#10003; Downloaded: report-backup-2025-12-11.csv</span></div>
-        <p style="margin-top:24px"><strong>Step B.</strong> Type <strong>DELETE</strong> to confirm.</p>
-        <div class="row" style="margin-top:8px"><input type="text" id="typed" placeholder="Type DELETE" oninput="chk()"></div>
-        <div class="row" style="margin-top:24px"><button onclick="go(1)">Back</button><button class="danger" id="confirm" disabled onclick="go(3)">Delete 3 reports</button></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="panel" id="p3">
-    <div class="card">
-      <h2>Results</h2>
-      <div class="body">
-        <div><strong>2 deleted, 1 failed</strong></div>
-        <div class="bar"><div style="width:100%"></div></div>
-        <div class="muted">3 of 3 processed</div>
-        <table>
-          <thead><tr><th>Report name</th><th>Result</th><th>Details</th></tr></thead>
-          <tbody>
-            <tr><td>Old Pipeline by Region</td><td class="ok">Deleted</td><td></td></tr>
-            <tr><td>Case Backlog Test 2</td><td class="ok">Deleted</td><td></td></tr>
-            <tr><td>Q2 Forecast (copy)</td><td class="fail">Failed</td><td>Sample reason: you do not have access to this report's folder.</td></tr>
-          </tbody>
-        </table>
-        <div class="row"><button>Download results CSV</button><button class="primary">Back to Find reports</button></div>
-      </div>
-    </div>
-  </div>
-
-</div>
-<script>
-  var downloaded = false;
-  function go(n){
-    document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});
-    document.getElementById('p'+n).classList.add('active');
-    document.querySelectorAll('.step').forEach(function(s){s.classList.toggle('active', s.dataset.step==n)});
-  }
-  document.querySelectorAll('.step').forEach(function(s){s.onclick=function(){go(s.dataset.step)}});
-  function dl(){ downloaded = true; document.getElementById('dlok').style.display='inline'; chk(); }
-  function chk(){ document.getElementById('confirm').disabled = !(downloaded && document.getElementById('typed').value === 'DELETE'); }
-</script>
-</body>
+    <script>
+      var downloaded = false;
+      function go(n) {
+        document.querySelectorAll(".panel").forEach(function (p) {
+          p.classList.remove("active");
+        });
+        document.getElementById("p" + n).classList.add("active");
+        document.querySelectorAll(".step").forEach(function (s) {
+          s.classList.toggle("active", s.dataset.step == n);
+        });
+      }
+      document.querySelectorAll(".step").forEach(function (s) {
+        s.onclick = function () {
+          go(s.dataset.step);
+        };
+      });
+      function st(n) {
+        ["run", "fin", "stop"].forEach(function (k) {
+          document
+            .getElementById("sub-" + k)
+            .classList.toggle("active", k === n);
+          document.getElementById("s-" + k).classList.toggle("on", k === n);
+        });
+      }
+      function dl() {
+        downloaded = true;
+        document.getElementById("dlok").style.display = "inline";
+        chk();
+      }
+      function chk() {
+        document.getElementById("confirm").disabled = !(
+          downloaded && document.getElementById("typed").value === "DELETE"
+        );
+      }
+    </script>
+  </body>
 </html>

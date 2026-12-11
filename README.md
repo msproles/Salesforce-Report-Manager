@@ -34,14 +34,14 @@ See [docs/NAMED-CREDENTIAL-SETUP.md](docs/NAMED-CREDENTIAL-SETUP.md).
 ## Status
 
 In progress. The Report Manager app and its Find Unused Reports screen are built and tested. You can search for
-unused reports by time frame, folder and inactive creators. Bulk delete is next, so for now the screen is
-look-only: the Delete button is switched off.
+unused reports by time frame, folder and inactive creators. The delete service behind bulk delete is built and
+tested, but its screens are not, so for now the Delete button is switched off.
 
-| Phase | What                              | Status                                          |
-| ----- | --------------------------------- | ----------------------------------------------- |
-| 1     | Find unused reports, bulk delete  | In progress: find screen done, bulk delete next |
-| 2     | Bulk move reports between folders | Planned                                         |
-| 3     | Bulk change folder sharing        | Planned                                         |
+| Phase | What                              | Status                                             |
+| ----- | --------------------------------- | -------------------------------------------------- |
+| 1     | Find unused reports, bulk delete  | In progress: find screen done, delete screens next |
+| 2     | Bulk move reports between folders | Planned                                            |
+| 3     | Bulk change folder sharing        | Planned                                            |
 
 Dashboards are a possible later addition.
 

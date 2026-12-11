@@ -3,6 +3,10 @@
     {
       "path": "force-app",
       "default": true
+    },
+    {
+      "path": "test-data",
+      "default": false
     }
   ],
   "name": "Salesforce-Report-Manager",
