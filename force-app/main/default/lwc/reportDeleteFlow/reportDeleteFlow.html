@@ -1,0 +1,187 @@
+<template>
+  <div class="slds-page-header slds-var-m-bottom_medium">
+    <p class="slds-text-title_caps slds-text-color_weak">Report Manager</p>
+    <h1 class="slds-text-heading_medium">Delete reports</h1>
+  </div>
+
+  <lightning-progress-indicator
+    class="slds-show slds-var-m-bottom_medium"
+    current-step={currentStep}
+    type="path"
+  >
+    <lightning-progress-step
+      label="1. Preview"
+      value="preview"
+    ></lightning-progress-step>
+    <lightning-progress-step
+      label="2. Back up and confirm"
+      value="confirm"
+    ></lightning-progress-step>
+    <lightning-progress-step
+      label="3. Results"
+      value="results"
+    ></lightning-progress-step>
+  </lightning-progress-indicator>
+
+  <template lwc:if={isPreview}>
+    <lightning-card>
+      <div slot="title" data-id="previewTitle">{previewTitle}</div>
+      <div class="slds-var-p-horizontal_medium">
+        <div
+          class="slds-notify slds-notify_alert slds-alert_warning"
+          role="alert"
+        >
+          Deleted reports go to the Recycle Bin where Salesforce allows it, but
+          you should not count on getting them back.
+        </div>
+        <lightning-datatable
+          key-field="id"
+          data={rows}
+          columns={previewColumns}
+          hide-checkbox-column
+        ></lightning-datatable>
+        <div class="slds-var-m-top_medium slds-var-m-bottom_small">
+          <lightning-button
+            data-id="backToList"
+            label="Back to list"
+            onclick={handleBackToList}
+          ></lightning-button>
+          <lightning-button
+            data-id="continue"
+            class="slds-var-m-left_x-small"
+            variant="brand"
+            label="Continue"
+            onclick={handleContinue}
+          ></lightning-button>
+        </div>
+      </div>
+    </lightning-card>
+  </template>
+
+  <template lwc:if={isConfirm}>
+    <lightning-card title="Back up and confirm">
+      <div class="slds-var-p-horizontal_medium">
+        <p data-id="stepA">
+          <strong>Step A.</strong> Download a CSV of the {countText}. The
+          confirm button stays off until you do.
+        </p>
+        <div class="slds-var-m-top_x-small">
+          <lightning-button
+            data-id="download"
+            variant="brand"
+            label="Download backup CSV"
+            onclick={handleDownloadBackup}
+          ></lightning-button>
+          <template lwc:if={backupDone}>
+            <span
+              class="slds-var-m-left_small slds-text-color_success"
+              data-id="downloaded"
+            >
+              &#10003; Downloaded: {backupFileName}
+            </span>
+          </template>
+        </div>
+
+        <p class="slds-var-m-top_large">
+          <strong>Step B.</strong> Type <strong>DELETE</strong> to confirm.
+        </p>
+        <lightning-input
+          data-id="typed"
+          class="typed-input"
+          label="Type DELETE"
+          variant="label-hidden"
+          placeholder="Type DELETE"
+          value={typed}
+          onchange={handleTyped}
+        ></lightning-input>
+
+        <div class="slds-var-m-top_large slds-var-m-bottom_small">
+          <lightning-button
+            data-id="back"
+            label="Back"
+            onclick={handleBack}
+          ></lightning-button>
+          <lightning-button
+            data-id="confirm"
+            class="slds-var-m-left_x-small"
+            variant="destructive"
+            label={confirmLabel}
+            disabled={confirmDisabled}
+            onclick={handleConfirm}
+          ></lightning-button>
+        </div>
+      </div>
+    </lightning-card>
+  </template>
+
+  <template lwc:if={isResults}>
+    <lightning-card title="Results">
+      <div class="slds-var-p-horizontal_medium">
+        <p data-id="headline"><strong>{headline}</strong></p>
+        <div
+          class="slds-progress-bar slds-progress-bar_medium slds-var-m-vertical_x-small"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow={percent}
+        >
+          <span class={barClass} style={barStyle}></span>
+        </div>
+        <p class="slds-text-body_small slds-text-color_weak" data-id="subtext">
+          {subtext}
+        </p>
+
+        <template lwc:if={errorMessage}>
+          <div
+            class="slds-notify slds-notify_alert slds-alert_error slds-var-m-top_small"
+            role="alert"
+            data-id="error"
+          >
+            {errorMessage}
+          </div>
+        </template>
+
+        <lightning-datatable
+          class="slds-show slds-var-m-top_small"
+          key-field="id"
+          data={resultRows}
+          columns={resultColumns}
+          hide-checkbox-column
+        ></lightning-datatable>
+
+        <div class="slds-var-m-top_medium slds-var-m-bottom_small">
+          <template lwc:if={isRunning}>
+            <lightning-button
+              data-id="stop"
+              variant="destructive"
+              label={stopLabel}
+              disabled={stopRequested}
+              onclick={handleStop}
+            ></lightning-button>
+            <lightning-button
+              class="slds-var-m-left_x-small"
+              label="Download results CSV"
+              disabled
+            ></lightning-button>
+          </template>
+          <template lwc:else>
+            <lightning-button
+              data-id="downloadResults"
+              label="Download results CSV"
+              onclick={handleDownloadResults}
+            ></lightning-button>
+            <lightning-button
+              data-id="done"
+              class="slds-var-m-left_x-small"
+              variant="brand"
+              label="Back to Find reports"
+              onclick={handleDone}
+            ></lightning-button>
+          </template>
+        </div>
+      </div>
+    </lightning-card>
+  </template>
+
+  <a data-id="csvLink" class="slds-hide" href="#" download>Download</a>
+</template>

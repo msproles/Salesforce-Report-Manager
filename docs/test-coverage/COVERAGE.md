@@ -11,4 +11,4 @@ Tests run: 34, passing: 34, failing: 0
 | ReportFinderService    | 83            | 83          | 100%     |
 | ReportFinderController | 11            | 11          | 100%     |
 | ReportDeleteController | 7             | 7           | 100%     |
-| ReportDeleteService    | 74            | 74          | 100%     |
+| ReportDeleteService    | 85            | 85          | 100%     |

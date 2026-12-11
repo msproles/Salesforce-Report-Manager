@@ -59,6 +59,14 @@ function change(element, id, detail) {
   byId(element, id).dispatchEvent(new CustomEvent("change", { detail }));
 }
 
+function select(element, selectedRows) {
+  element.shadowRoot
+    .querySelector("lightning-datatable")
+    .dispatchEvent(
+      new CustomEvent("rowselection", { detail: { selectedRows } })
+    );
+}
+
 async function find(element) {
   byId(element, "find").click();
   await flushPromises();
@@ -223,24 +231,86 @@ describe("c-report-finder", () => {
     expect(element.shadowRoot.querySelector("lightning-datatable")).toBeNull();
   });
 
-  it("counts selected rows and keeps delete switched off", async () => {
+  it("keeps delete switched off until a report is selected", async () => {
     const element = mount();
     await flushPromises();
     await find(element);
 
-    const table = element.shadowRoot.querySelector("lightning-datatable");
-    table.dispatchEvent(
-      new CustomEvent("rowselection", {
-        detail: { selectedRows: [ROWS[0], ROWS[1]] }
-      })
-    );
+    expect(byId(element, "delete").label).toBe("Delete selected (0)");
+    expect(byId(element, "delete").disabled).toBe(true);
+  });
+
+  it("counts selected rows and switches delete on", async () => {
+    const element = mount();
+    await flushPromises();
+    await find(element);
+
+    select(element, [ROWS[0], ROWS[1]]);
     await flushPromises();
 
     expect(byId(element, "summary").textContent).toBe(
       "2 reports found · 2 selected"
     );
     expect(byId(element, "delete").label).toBe("Delete selected (2)");
-    expect(byId(element, "delete").disabled).toBe(true);
+    expect(byId(element, "delete").disabled).toBe(false);
+  });
+
+  it("opens the delete flow with only the selected reports", async () => {
+    const element = mount();
+    await flushPromises();
+    await find(element);
+    select(element, [ROWS[1]]);
+    await flushPromises();
+    byId(element, "delete").click();
+    await flushPromises();
+
+    const flow = element.shadowRoot.querySelector("c-report-delete-flow");
+    expect(flow).not.toBeNull();
+    expect(flow.rows.map((r) => r.id)).toEqual(["00O000000000002"]);
+    expect(element.shadowRoot.querySelector("lightning-datatable")).toBeNull();
+  });
+
+  it("goes back to the same list and selection when the delete flow is cancelled", async () => {
+    const element = mount();
+    await flushPromises();
+    await find(element);
+    select(element, [ROWS[0]]);
+    await flushPromises();
+    byId(element, "delete").click();
+    await flushPromises();
+
+    element.shadowRoot
+      .querySelector("c-report-delete-flow")
+      .dispatchEvent(new CustomEvent("cancel"));
+    await flushPromises();
+
+    expect(element.shadowRoot.querySelector("c-report-delete-flow")).toBeNull();
+    expect(byId(element, "summary").textContent).toBe(
+      "2 reports found · 1 selected"
+    );
+    expect(findReports).toHaveBeenCalledTimes(1);
+  });
+
+  it("searches again when the delete flow is done", async () => {
+    const element = mount();
+    await flushPromises();
+    await find(element);
+    select(element, [ROWS[0]]);
+    await flushPromises();
+    byId(element, "delete").click();
+    await flushPromises();
+
+    findReports.mockResolvedValue({ rows: [ROWS[1]], limitReached: false });
+    element.shadowRoot
+      .querySelector("c-report-delete-flow")
+      .dispatchEvent(new CustomEvent("done"));
+    await flushPromises();
+
+    expect(findReports).toHaveBeenCalledTimes(2);
+    expect(element.shadowRoot.querySelector("c-report-delete-flow")).toBeNull();
+    expect(byId(element, "summary").textContent).toBe(
+      "1 report found · 0 selected"
+    );
   });
 
   it("sorts never-run reports first, then by date, and reverses", async () => {

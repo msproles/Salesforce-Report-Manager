@@ -65,6 +65,8 @@ export default class ReportFinder extends LightningElement {
   limitReached = false;
   sortedBy;
   sortDirection = "asc";
+  // The reports being deleted. While this is set, the delete flow replaces the finder.
+  deleteRows;
 
   connectedCallback() {
     getFolders()
@@ -97,6 +99,10 @@ export default class ReportFinder extends LightningElement {
 
   get deleteLabel() {
     return `Delete selected (${this.selectedCount})`;
+  }
+
+  get deleteDisabled() {
+    return this.selectedCount === 0;
   }
 
   get summaryText() {
@@ -188,6 +194,23 @@ export default class ReportFinder extends LightningElement {
       return undefined;
     }
     return value;
+  }
+
+  handleDelete() {
+    this.deleteRows = this.rows.filter((row) =>
+      this.selectedIds.includes(row.id)
+    );
+  }
+
+  // Back to the list, with the same results and selection.
+  handleDeleteCancel() {
+    this.deleteRows = undefined;
+  }
+
+  // After a delete run, search again so deleted reports are gone from the list.
+  handleDeleteDone() {
+    this.deleteRows = undefined;
+    this.handleFind();
   }
 
   handleRowSelection(event) {
