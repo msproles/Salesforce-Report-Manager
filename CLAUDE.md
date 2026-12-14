@@ -41,3 +41,11 @@ npm install          # one time, turns on the pre-push hook
 - `docs/PRD.md` requirements. `docs/mockups/` approved screen mockups.
 - `docs/code-analyzer/` and `docs/test-coverage/` latest quality reports
 - `.husky/pre-push` runs Code Analyzer and the coverage check. `.github/workflows/` runs Code Analyzer on GitHub.
+
+## Design standards
+
+Shared standards live in https://github.com/msproles/design-standards.
+
+@~/GitHub/design-standards/CLAUDE.md
+
+Color palette: not chosen
