@@ -1,0 +1,267 @@
+<template>
+  <div class="slds-page-header slds-var-m-bottom_medium">
+    <p class="slds-text-title_caps slds-text-color_weak">Report Manager</p>
+    <h1 class="slds-text-heading_medium">Move reports</h1>
+  </div>
+
+  <lightning-progress-indicator
+    class="slds-show slds-var-m-bottom_medium"
+    current-step={step}
+    type="path"
+  >
+    <lightning-progress-step
+      label="1. Choose"
+      value="choose"
+    ></lightning-progress-step>
+    <lightning-progress-step
+      label="2. Review and confirm"
+      value="review"
+    ></lightning-progress-step>
+    <lightning-progress-step
+      label="3. Results"
+      value="results"
+    ></lightning-progress-step>
+  </lightning-progress-indicator>
+
+  <template lwc:if={errorMessage}>
+    <div
+      class="slds-notify slds-notify_alert slds-alert_error slds-var-m-bottom_medium"
+      role="alert"
+      data-id="error"
+    >
+      {errorMessage}
+    </div>
+  </template>
+
+  <template lwc:if={isChoose}>
+    <lightning-card title="Folders">
+      <div class="slds-var-p-horizontal_medium">
+        <div class="slds-grid slds-wrap slds-gutters_small">
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+            <lightning-combobox
+              data-id="from"
+              label="Move from"
+              placeholder="Choose a folder"
+              value={fromId}
+              options={folderOptions}
+              onchange={handleFromChange}
+            ></lightning-combobox>
+          </div>
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+            <lightning-combobox
+              data-id="to"
+              label="Move to"
+              placeholder="Choose a folder"
+              value={toId}
+              options={toOptions}
+              onchange={handleToChange}
+            ></lightning-combobox>
+          </div>
+        </div>
+        <p
+          class="slds-text-body_small slds-text-color_weak slds-var-m-vertical_x-small"
+        >
+          The same folder cannot be picked twice.
+        </p>
+      </div>
+    </lightning-card>
+
+    <template lwc:if={fromId}>
+      <lightning-card>
+        <div slot="title" data-id="summary">{summaryText}</div>
+        <div class="slds-is-relative">
+          <template lwc:if={isLoading}>
+            <lightning-spinner
+              alternative-text="Loading"
+              size="small"
+            ></lightning-spinner>
+          </template>
+          <template lwc:if={hasRows}>
+            <lightning-datatable
+              key-field="id"
+              data={rows}
+              columns={columns}
+              selected-rows={selectedIds}
+              onrowselection={handleRowSelection}
+            ></lightning-datatable>
+          </template>
+          <template lwc:elseif={showEmpty}>
+            <p class="slds-var-p-around_medium" data-id="empty">
+              There are no reports in this folder.
+            </p>
+          </template>
+        </div>
+        <div class="slds-var-p-around_medium">
+          <template lwc:if={limitReached}>
+            <p class="slds-text-body_small" data-id="limit">
+              Showing the first 2000 reports. Move these, then load the folder
+              again for the rest.
+            </p>
+          </template>
+          <p
+            class="slds-text-body_small slds-text-color_weak slds-var-m-bottom_small"
+          >
+            All reports start ticked. Untick any you want to leave behind.
+          </p>
+          <lightning-button
+            data-id="review"
+            variant="brand"
+            label={reviewLabel}
+            disabled={reviewDisabled}
+            onclick={handleReview}
+          ></lightning-button>
+        </div>
+      </lightning-card>
+    </template>
+  </template>
+
+  <template lwc:if={isReview}>
+    <lightning-card>
+      <div slot="title" data-id="reviewTitle">{reviewTitle}</div>
+      <div class="slds-var-p-horizontal_medium">
+        <div
+          class="slds-notify slds-notify_alert slds-alert_warning slds-var-m-bottom_x-small"
+          role="alert"
+        >
+          <strong>Last-run dates will be reset to today.</strong
+          >&nbsp;Salesforce does this on every move. These reports will not show
+          as unused again until your chosen time frame has passed. Delete what
+          you do not need before you move.
+        </div>
+        <div
+          class="slds-notify slds-notify_alert slds-alert_warning slds-var-m-bottom_x-small"
+          role="alert"
+        >
+          <strong>Who can see these reports may change.</strong>&nbsp;Access
+          comes from the folder.
+        </div>
+        <template lwc:if={duplicateCount}>
+          <div
+            class="slds-notify slds-notify_alert slds-alert_warning"
+            role="alert"
+            data-id="duplicates"
+          >
+            {duplicateText}
+          </div>
+        </template>
+
+        <table
+          class="slds-table slds-table_cell-buffer slds-table_bordered slds-var-m-top_small"
+        >
+          <thead>
+            <tr>
+              <th scope="col">Report name</th>
+              <th scope="col">Created by</th>
+              <th scope="col">Last run now</th>
+            </tr>
+          </thead>
+          <tbody>
+            <template for:each={reviewRows} for:item="row">
+              <tr key={row.id}>
+                <td class="slds-cell-wrap">
+                  {row.name}
+                  <template lwc:if={row.sameName}>
+                    <lightning-badge
+                      class="slds-var-m-left_x-small"
+                      label="Same name in destination"
+                    ></lightning-badge>
+                  </template>
+                </td>
+                <td>{row.createdByLabel}</td>
+                <td>{row.lastRunLabel}</td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+
+        <p class="slds-var-m-top_medium">
+          Download the list first. It is the only record of the old last-run
+          dates.
+        </p>
+        <div class="slds-var-m-top_x-small">
+          <lightning-button
+            data-id="download"
+            label="Download list (CSV)"
+            onclick={handleDownloadList}
+          ></lightning-button>
+          <template lwc:if={backupFileName}>
+            <span class="slds-var-m-left_small slds-text-color_success"
+              >&#10003; Downloaded: {backupFileName}</span
+            >
+          </template>
+        </div>
+        <div class="slds-var-m-vertical_medium">
+          <lightning-button
+            data-id="back"
+            label="Back"
+            onclick={handleBack}
+          ></lightning-button>
+          <lightning-button
+            data-id="confirm"
+            class="slds-var-m-left_x-small"
+            variant="brand"
+            label={confirmLabel}
+            disabled={confirmDisabled}
+            onclick={handleConfirm}
+          ></lightning-button>
+        </div>
+      </div>
+    </lightning-card>
+  </template>
+
+  <template lwc:if={isResults}>
+    <lightning-card title="Results">
+      <div class="slds-var-p-horizontal_medium">
+        <p data-id="headline"><strong>{headline}</strong></p>
+        <div
+          class="slds-progress-bar slds-progress-bar_medium slds-var-m-vertical_x-small"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow={percent}
+        >
+          <span class={barClass} style={barStyle}></span>
+        </div>
+        <p class="slds-text-body_small slds-text-color_weak">{subtext}</p>
+        <lightning-datatable
+          class="slds-show slds-var-m-top_small"
+          key-field="id"
+          data={resultRows}
+          columns={resultColumns}
+          hide-checkbox-column
+        ></lightning-datatable>
+        <div class="slds-var-m-vertical_medium">
+          <template lwc:if={isRunning}>
+            <lightning-button
+              data-id="stop"
+              label={stopLabel}
+              disabled={stopRequested}
+              onclick={handleStop}
+            ></lightning-button>
+            <lightning-button
+              class="slds-var-m-left_x-small"
+              label="Download results CSV"
+              disabled
+            ></lightning-button>
+          </template>
+          <template lwc:else>
+            <lightning-button
+              data-id="downloadResults"
+              label="Download results CSV"
+              onclick={handleDownloadResults}
+            ></lightning-button>
+            <lightning-button
+              data-id="done"
+              class="slds-var-m-left_x-small"
+              variant="brand"
+              label="Back to Move reports"
+              onclick={handleDone}
+            ></lightning-button>
+          </template>
+        </div>
+      </div>
+    </lightning-card>
+  </template>
+
+  <a data-id="csvLink" class="slds-hide" href="#" download>Download</a>
+</template>

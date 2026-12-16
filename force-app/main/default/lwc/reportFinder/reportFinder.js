@@ -1,6 +1,7 @@
 import { LightningElement } from "lwc";
 import findReports from "@salesforce/apex/ReportFinderController.findReports";
 import getFolders from "@salesforce/apex/ReportFinderController.getFolders";
+import { formatLastRun, reduceError } from "c/reportUtils";
 
 const MAX_ROWS = 2000;
 const ALL_FOLDERS = "all";
@@ -235,13 +236,7 @@ function toTableRow(row) {
     ...row,
     url: `/lightning/r/Report/${row.id}/view`,
     createdByLabel: row.createdByInactive ? `${name} (inactive)` : name,
-    lastRunLabel: row.lastRunDate
-      ? new Date(row.lastRunDate).toLocaleDateString(undefined, {
-          year: "numeric",
-          month: "short",
-          day: "numeric"
-        })
-      : "Never run"
+    lastRunLabel: formatLastRun(row.lastRunDate)
   };
 }
 
@@ -256,10 +251,4 @@ function compareValues(a, b) {
     return a.localeCompare(b, undefined, { sensitivity: "base" });
   }
   return a < b ? -1 : a > b ? 1 : 0;
-}
-
-function reduceError(error) {
-  return (
-    error?.body?.message || error?.message || "Something went wrong. Try again."
-  );
 }

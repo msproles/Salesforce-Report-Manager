@@ -69,22 +69,9 @@ public with sharing class ReportDeleteService {
         'Delete at most ' + MAX_PER_CALL + ' reports at a time.'
       );
     }
-    return uniqueReportIds(reportIds);
-  }
-
-  private static List<Id> uniqueReportIds(List<Id> reportIds) {
-    Set<Id> seen = new Set<Id>();
-    List<Id> unique = new List<Id>();
-    for (Id reportId : reportIds) {
-      if (
-        reportId == null ||
-        reportId.getSobjectType() != Schema.Report.SObjectType
-      ) {
-        throw new DeleteException('Only reports can be deleted here.');
-      }
-      if (seen.add(reportId)) {
-        unique.add(reportId);
-      }
+    List<Id> unique = ReportApi.uniqueReportIds(reportIds);
+    if (unique == null) {
+      throw new DeleteException('Only reports can be deleted here.');
     }
     return unique;
   }
@@ -113,7 +100,7 @@ public with sharing class ReportDeleteService {
       if (res.getStatusCode() == 204 || res.getStatusCode() == 200) {
         return success(reportId, name);
       }
-      return failure(reportId, name, errorMessage(res));
+      return failure(reportId, name, ReportApi.errorMessage(res));
     } catch (CalloutException e) {
       return failure(
         reportId,
@@ -121,32 +108,6 @@ public with sharing class ReportDeleteService {
         'The delete call failed: ' + e.getMessage()
       );
     }
-  }
-
-  private static String errorMessage(HttpResponse res) {
-    String fallback = 'Salesforce returned status ' + res.getStatusCode() + '.';
-    try {
-      String message = firstMessage(JSON.deserializeUntyped(res.getBody()));
-      return message == null ? fallback : message;
-    } catch (JSONException ignored) {
-      // The body was not JSON, so use the plain status message.
-      return fallback;
-    }
-  }
-
-  // Salesforce answers errors with a JSON list like [{"errorCode":"...","message":"..."}].
-  private static String firstMessage(Object parsed) {
-    if (
-      !(parsed instanceof List<Object>) || ((List<Object>) parsed).isEmpty()
-    ) {
-      return null;
-    }
-    Object first = ((List<Object>) parsed)[0];
-    if (!(first instanceof Map<String, Object>)) {
-      return null;
-    }
-    Object message = ((Map<String, Object>) first).get('message');
-    return message == null ? null : String.valueOf(message);
   }
 
   private static DeleteResult success(Id reportId, String name) {

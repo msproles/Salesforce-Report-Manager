@@ -35,12 +35,16 @@ assign the `Report_Manager_Admin` permission set to the admins who will use it.
 
 Phase 1 works. You can search for unused reports by time frame, folder and inactive creators, then delete the ones
 you pick: preview, CSV backup, typed confirmation, and a results list. Deletes run 25 at a time with a progress
-bar and a Stop button. Moving reports and changing folder sharing are next.
+bar and a Stop button.
+
+Phase 2 works too. The Move Reports screen moves reports from one folder to another, 10 at a time. Salesforce resets
+a report's last-run date when it is moved ([details](docs/SPIKE-MOVE.md)), so the screen warns about that and has
+you download the old dates first. Changing folder sharing is next.
 
 | Phase | What                              | Status                                  |
 | ----- | --------------------------------- | --------------------------------------- |
 | 1     | Find unused reports, bulk delete  | Done. Tested in a Developer Edition org |
-| 2     | Bulk move reports between folders | Planned                                 |
+| 2     | Bulk move reports between folders | Done. Tested in a Developer Edition org |
 | 3     | Bulk change folder sharing        | Planned                                 |
 
 Dashboards are a possible later addition.

@@ -54,22 +54,50 @@
       const data = {
         runDir: "C:\\Users\\mspro\\GitHub\\Salesforce-Report-Manager\\",
         violationCounts: {
-          total: 34,
+          total: 44,
           sev1: 0,
           sev2: 0,
           sev3: 0,
-          sev4: 34,
-          sev5: 0
+          sev4: 43,
+          sev5: 1
         },
         versions: {
           "code-analyzer": "0.54.0",
           "retire-js": "0.40.0",
           regex: "0.41.0",
           eslint: "0.48.0",
-          pmd: "0.48.0",
-          cpd: "0.48.0"
+          cpd: "0.48.0",
+          pmd: "0.48.0"
         },
         violations: [
+          {
+            rule: "DetectCopyPasteForJavascript",
+            engine: "cpd",
+            severity: 5,
+            tags: ["Recommended", "Design", "Javascript"],
+            primaryLocationIndex: 0,
+            locations: [
+              {
+                file: "force-app\\main\\default\\lwc\\reportDeleteFlow\\reportDeleteFlow.js",
+                startLine: 261,
+                startColumn: 74,
+                endLine: 281,
+                endColumn: 4
+              },
+              {
+                file: "force-app\\main\\default\\lwc\\reportMover\\reportMover.js",
+                startLine: 364,
+                startColumn: 8,
+                endLine: 384,
+                endColumn: 4
+              }
+            ],
+            message:
+              "Duplicate code detected for language &#39;javascript&#39;. Found 2 code locations containing the same block of code consisting of 158 tokens across 21 lines.",
+            resources: [
+              "https://docs.pmd-code.org/latest/pmd_userdocs_cpd.html#refactoring-duplicates"
+            ]
+          },
           {
             rule: "ApexUnitTestClassShouldHaveRunAs",
             engine: "pmd",
@@ -775,6 +803,195 @@
                 startLine: 287,
                 startColumn: 10,
                 endLine: 293,
+                endColumn: 4
+              }
+            ],
+            message:
+              "Apex unit test classes should have at least one System.runAs() call",
+            resources: [
+              "https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas"
+            ]
+          },
+          {
+            rule: "ApexUnitTestClassShouldHaveRunAs",
+            engine: "pmd",
+            severity: 4,
+            tags: ["Recommended", "BestPractices", "Apex"],
+            primaryLocationIndex: 0,
+            locations: [
+              {
+                file: "force-app\\main\\default\\classes\\ReportMoveServiceTest.cls",
+                startLine: 69,
+                startColumn: 10,
+                endLine: 91,
+                endColumn: 4
+              }
+            ],
+            message:
+              "Apex unit test classes should have at least one System.runAs() call",
+            resources: [
+              "https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas"
+            ]
+          },
+          {
+            rule: "ApexUnitTestClassShouldHaveRunAs",
+            engine: "pmd",
+            severity: 4,
+            tags: ["Recommended", "BestPractices", "Apex"],
+            primaryLocationIndex: 0,
+            locations: [
+              {
+                file: "force-app\\main\\default\\classes\\ReportMoveServiceTest.cls",
+                startLine: 94,
+                startColumn: 10,
+                endLine: 108,
+                endColumn: 4
+              }
+            ],
+            message:
+              "Apex unit test classes should have at least one System.runAs() call",
+            resources: [
+              "https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas"
+            ]
+          },
+          {
+            rule: "ApexUnitTestClassShouldHaveRunAs",
+            engine: "pmd",
+            severity: 4,
+            tags: ["Recommended", "BestPractices", "Apex"],
+            primaryLocationIndex: 0,
+            locations: [
+              {
+                file: "force-app\\main\\default\\classes\\ReportMoveServiceTest.cls",
+                startLine: 111,
+                startColumn: 10,
+                endLine: 130,
+                endColumn: 4
+              }
+            ],
+            message:
+              "Apex unit test classes should have at least one System.runAs() call",
+            resources: [
+              "https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas"
+            ]
+          },
+          {
+            rule: "ApexUnitTestClassShouldHaveRunAs",
+            engine: "pmd",
+            severity: 4,
+            tags: ["Recommended", "BestPractices", "Apex"],
+            primaryLocationIndex: 0,
+            locations: [
+              {
+                file: "force-app\\main\\default\\classes\\ReportMoveServiceTest.cls",
+                startLine: 133,
+                startColumn: 10,
+                endLine: 148,
+                endColumn: 4
+              }
+            ],
+            message:
+              "Apex unit test classes should have at least one System.runAs() call",
+            resources: [
+              "https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas"
+            ]
+          },
+          {
+            rule: "ApexUnitTestClassShouldHaveRunAs",
+            engine: "pmd",
+            severity: 4,
+            tags: ["Recommended", "BestPractices", "Apex"],
+            primaryLocationIndex: 0,
+            locations: [
+              {
+                file: "force-app\\main\\default\\classes\\ReportMoveServiceTest.cls",
+                startLine: 151,
+                startColumn: 10,
+                endLine: 163,
+                endColumn: 4
+              }
+            ],
+            message:
+              "Apex unit test classes should have at least one System.runAs() call",
+            resources: [
+              "https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas"
+            ]
+          },
+          {
+            rule: "ApexUnitTestClassShouldHaveRunAs",
+            engine: "pmd",
+            severity: 4,
+            tags: ["Recommended", "BestPractices", "Apex"],
+            primaryLocationIndex: 0,
+            locations: [
+              {
+                file: "force-app\\main\\default\\classes\\ReportMoveServiceTest.cls",
+                startLine: 166,
+                startColumn: 10,
+                endLine: 179,
+                endColumn: 4
+              }
+            ],
+            message:
+              "Apex unit test classes should have at least one System.runAs() call",
+            resources: [
+              "https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas"
+            ]
+          },
+          {
+            rule: "ApexUnitTestClassShouldHaveRunAs",
+            engine: "pmd",
+            severity: 4,
+            tags: ["Recommended", "BestPractices", "Apex"],
+            primaryLocationIndex: 0,
+            locations: [
+              {
+                file: "force-app\\main\\default\\classes\\ReportMoveServiceTest.cls",
+                startLine: 182,
+                startColumn: 10,
+                endLine: 194,
+                endColumn: 4
+              }
+            ],
+            message:
+              "Apex unit test classes should have at least one System.runAs() call",
+            resources: [
+              "https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas"
+            ]
+          },
+          {
+            rule: "ApexUnitTestClassShouldHaveRunAs",
+            engine: "pmd",
+            severity: 4,
+            tags: ["Recommended", "BestPractices", "Apex"],
+            primaryLocationIndex: 0,
+            locations: [
+              {
+                file: "force-app\\main\\default\\classes\\ReportMoveServiceTest.cls",
+                startLine: 197,
+                startColumn: 10,
+                endLine: 205,
+                endColumn: 4
+              }
+            ],
+            message:
+              "Apex unit test classes should have at least one System.runAs() call",
+            resources: [
+              "https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas"
+            ]
+          },
+          {
+            rule: "ApexUnitTestClassShouldHaveRunAs",
+            engine: "pmd",
+            severity: 4,
+            tags: ["Recommended", "BestPractices", "Apex"],
+            primaryLocationIndex: 0,
+            locations: [
+              {
+                file: "force-app\\main\\default\\classes\\ReportMoveServiceTest.cls",
+                startLine: 208,
+                startColumn: 10,
+                endLine: 225,
                 endColumn: 4
               }
             ],
@@ -2389,7 +2606,7 @@
           <strong class="text">Code Analyzer Report</strong> –
 
           <!-- START OF TIMESTAMP -->
-          <span class="timestamp">Dec 11, 2026, 10:23 AM</span>
+          <span class="timestamp">Dec 16, 2026, 6:47 AM</span>
           <!-- END OF TIMESTAMP -->
         </h2>
         <a

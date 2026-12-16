@@ -1,16 +1,16 @@
 # Code Analyzer findings
 
-Latest run: 2026-12-11
+Latest run: 2026-12-16
 Tool: Salesforce Code Analyzer (`sf code-analyzer`) 5.17.0
-Scope: `force-app/` (Apex find and delete services and controllers, the Find Unused Reports screen, and their tests)
+Scope: `force-app/` (Apex find, delete and move services and controllers, the screens, and their tests)
 
 | Severity     | Count |
 | ------------ | ----- |
 | 1 (critical) | 0     |
 | 2 (high)     | 0     |
 | 3 (moderate) | 0     |
-| 4 (low)      | 34    |
-| 5 (info)     | 0     |
+| 4 (low)      | 43    |
+| 5 (info)     | 1     |
 
 Full reports from the latest run: [report.html](report.html) and [report.json](report.json).
 
@@ -28,11 +28,12 @@ None.
 
 ## Open Severity 3 to 5 findings
 
-| Rule                                 | Count | Where                                                                                                            | Reason left open                                                                                                                                                                                                                                                                                                                   |
-| ------------------------------------ | ----- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ApexUnitTestClassShouldHaveRunAs (4) | 34    | `ReportFinderServiceTest`, `ReportFinderControllerTest`, `ReportDeleteServiceTest`, `ReportDeleteControllerTest` | These tests check query building, result mapping and the delete call with a fake Salesforce response. None depend on who runs them. Wrapping each in `System.runAs` would only satisfy the rule. A test that runs as a non-admin user with the permission set is still to do, and needs real reports and folders to be meaningful. |
+| Rule                                 | Count | Where                       | Reason left open                                                                                                                                                                                                                                                |
+| ------------------------------------ | ----- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ApexUnitTestClassShouldHaveRunAs (4) | 43    | The Apex test classes       | These tests check query building, result mapping and the calls with a fake Salesforce response. None depend on who runs them. A test that runs as a non-admin user with the permission set is still to do, and needs real reports and folders to be meaningful. |
+| DetectCopyPasteForJavascript (5)     | 1     | The delete and move screens | The batch, progress and Stop logic is similar in both. It will be pulled into one shared part when the third screen (folder sharing) needs it, so the shared shape is based on three real uses.                                                                 |
 
 ## Fixed in the latest change
 
-- Delete service: a four-parameter helper, an over-nested error parser, one over-complex validation method, and
-  missing doc comments on test mocks.
+- The ID check and error-message parsing used by both delete and move now live in one class, `ReportApi`.
+- CSV, date and error helpers used by the screens now live in `reportUtils`.
