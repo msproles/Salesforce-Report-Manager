@@ -67,11 +67,11 @@ public with sharing class ReportSharingService {
     public String errorMessage;
   }
 
-  /** @description The change the admin asked for. */
+  /**
+   * @description The change the admin asked for. Only text and true/false fields: the folder ids travel as
+   * their own parameter, because a list of ids nested in an object does not reliably arrive from a screen.
+   */
   public class ChangeRequest {
-    /** @description The folders to change. */
-    @AuraEnabled
-    public List<Id> folderIds;
     /** @description True to remove the share, false to give or change it. */
     @AuraEnabled
     public Boolean removing;
@@ -80,7 +80,7 @@ public with sharing class ReportSharingService {
     public String shareType;
     /** @description The id of the user, role or group. */
     @AuraEnabled
-    public Id recipientId;
+    public String recipientId;
     /** @description view, edit or manage. Not used when removing. */
     @AuraEnabled
     public String accessType;
@@ -152,14 +152,19 @@ public with sharing class ReportSharingService {
 
   /**
    * @description Gives, changes or removes one recipient's access on each folder.
+   * @param folderIds The folders, at most MAX_PER_CALL.
    * @param request What to change.
    * @return One result per folder, in order.
    */
-  public static List<ChangeResult> changeSharing(ChangeRequest request) {
+  public static List<ChangeResult> changeSharing(
+    List<Id> folderIds,
+    ChangeRequest request
+  ) {
+    checkFolderList(folderIds);
     checkRequest(request);
-    Set<Id> visible = visibleFolders(request.folderIds);
+    Set<Id> visible = visibleFolders(folderIds);
     List<ChangeResult> results = new List<ChangeResult>();
-    for (Id folderId : request.folderIds) {
+    for (Id folderId : folderIds) {
       results.add(
         visible.contains(folderId)
           ? changeOne(folderId, request)
@@ -226,18 +231,28 @@ public with sharing class ReportSharingService {
     if (request == null) {
       throw new SharingException('Nothing was asked for.');
     }
-    checkFolderList(request.folderIds);
     checkShareType(request.shareType);
-    if (
-      request.recipientId == null ||
-      request.recipientId.getSobjectType() !=
-      RECIPIENT_TYPES.get(request.shareType)
-    ) {
-      throw new SharingException('Choose a name from the list.');
-    }
+    checkRecipient(request);
     if (request.removing != true && !LEVELS.contains(request.accessType)) {
       throw new SharingException('Choose View, Edit or Manage.');
     }
+  }
+
+  // Checks the id is the right kind, and writes it in the 18 character form the shares use.
+  private static void checkRecipient(ChangeRequest request) {
+    Id recipient;
+    try {
+      recipient = request.recipientId;
+    } catch (StringException e) {
+      throw new SharingException('Choose a name from the list.');
+    }
+    if (
+      recipient == null ||
+      recipient.getSobjectType() != RECIPIENT_TYPES.get(request.shareType)
+    ) {
+      throw new SharingException('Choose a name from the list.');
+    }
+    request.recipientId = recipient;
   }
 
   // Only report folders the current user can see are read or changed.
@@ -358,7 +373,7 @@ public with sharing class ReportSharingService {
   private static Share findShare(List<Share> shares, ChangeRequest change) {
     for (Share share : shares) {
       if (
-        share.sharedWithId == String.valueOf(change.recipientId) &&
+        share.sharedWithId == change.recipientId &&
         share.shareType == change.shareType
       ) {
         return share;

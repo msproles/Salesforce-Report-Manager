@@ -16,4 +16,4 @@ Tests run: 57, passing: 57, failing: 0
 | ReportMoveService       | 73            | 74          | 98.6%    |
 | ReportMoveController    | 7             | 7           | 100%     |
 | ReportSharingController | 23            | 23          | 100%     |
-| ReportSharingService    | 172           | 172         | 100%     |
+| ReportSharingService    | 179           | 179         | 100%     |

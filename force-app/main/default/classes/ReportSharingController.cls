@@ -49,15 +49,17 @@ public with sharing class ReportSharingController {
 
   /**
    * @description Changes one recipient's access on a batch of folders.
-   * @param request What to change, for at most 10 folders.
+   * @param folderIds At most 10 folders.
+   * @param change What to change.
    * @return One result per folder.
    */
   @AuraEnabled
   public static List<ReportSharingService.ChangeResult> changeSharing(
-    ReportSharingService.ChangeRequest request
+    List<Id> folderIds,
+    ReportSharingService.ChangeRequest change
   ) {
     try {
-      return ReportSharingService.changeSharing(request);
+      return ReportSharingService.changeSharing(folderIds, change);
     } catch (ReportSharingService.SharingException e) {
       throw friendly(e.getMessage());
     }

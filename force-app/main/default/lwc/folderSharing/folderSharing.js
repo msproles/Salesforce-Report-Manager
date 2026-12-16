@@ -422,8 +422,8 @@ export default class FolderSharing extends LightningElement {
     return runInBatches(toChange, BATCH_SIZE, {
       send: (batch) =>
         changeSharing({
-          request: {
-            folderIds: batch.map((row) => row.id),
+          folderIds: batch.map((row) => row.id),
+          change: {
             removing: !this.isGiving,
             shareType: this.shareType,
             recipientId: this.recipient.value,
