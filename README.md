@@ -39,13 +39,16 @@ bar and a Stop button.
 
 Phase 2 works too. The Move Reports screen moves reports from one folder to another, 10 at a time. Salesforce resets
 a report's last-run date when it is moved ([details](docs/SPIKE-MOVE.md)), so the screen warns about that and has
-you download the old dates first. Changing folder sharing is next.
+you download the old dates first.
+
+Changing sharing on several folders at once is being designed
+([test results](docs/SPIKE-SHARING.md), [mockup](docs/mockups/folder-sharing.html)).
 
 | Phase | What                              | Status                                  |
 | ----- | --------------------------------- | --------------------------------------- |
 | 1     | Find unused reports, bulk delete  | Done. Tested in a Developer Edition org |
 | 2     | Bulk move reports between folders | Done. Tested in a Developer Edition org |
-| 3     | Bulk change folder sharing        | Planned                                 |
+| 3     | Bulk change folder sharing        | In design                               |
 
 Dashboards are a possible later addition.
 

@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mockup: Folder sharing (Phase 3)</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+        font-size: 14px;
+        color: #181818;
+        background: #f3f3f3;
+      }
+      .note {
+        background: #fff8e1;
+        border-bottom: 1px solid #f1d98c;
+        padding: 8px 16px;
+        font-size: 12px;
+        color: #6b5400;
+      }
+      .header {
+        background: #fff;
+        border-bottom: 1px solid #dddbda;
+        padding: 14px 20px;
+      }
+      .header small {
+        color: #5c5c5c;
+        text-transform: uppercase;
+        font-size: 11px;
+        letter-spacing: 0.05em;
+      }
+      .header h1 {
+        margin: 2px 0 0;
+        font-size: 20px;
+      }
+      .page {
+        padding: 16px 20px;
+        max-width: 960px;
+      }
+      .steps {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .step {
+        flex: 1;
+        padding: 10px 12px;
+        background: #fff;
+        border: 1px solid #dddbda;
+        border-radius: 4px;
+        color: #5c5c5c;
+        cursor: pointer;
+      }
+      .step.active {
+        border-color: #0176d3;
+        color: #0176d3;
+        font-weight: 600;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #dddbda;
+        border-radius: 4px;
+        margin-bottom: 16px;
+      }
+      .card h2 {
+        margin: 0;
+        padding: 12px 16px;
+        font-size: 15px;
+        border-bottom: 1px solid #dddbda;
+      }
+      .body {
+        padding: 16px;
+      }
+      .panel,
+      .sub {
+        display: none;
+      }
+      .panel.active,
+      .sub.active {
+        display: block;
+      }
+      .fields {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      @media (max-width: 700px) {
+        .fields {
+          grid-template-columns: 1fr;
+        }
+      }
+      label.l {
+        display: block;
+        font-size: 12px;
+        color: #5c5c5c;
+        margin-bottom: 4px;
+      }
+      select,
+      input[type="text"] {
+        width: 100%;
+        padding: 7px 8px;
+        border: 1px solid #c9c7c5;
+        border-radius: 4px;
+        font-size: 14px;
+        background: #fff;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 8px;
+      }
+      th {
+        text-align: left;
+        font-size: 12px;
+        text-transform: uppercase;
+        color: #5c5c5c;
+        background: #fafaf9;
+        padding: 8px 12px;
+        border-bottom: 1px solid #dddbda;
+      }
+      td {
+        padding: 9px 12px;
+        border-bottom: 1px solid #eee;
+      }
+      .warn {
+        background: #fef1f0;
+        border: 1px solid #f3b8b5;
+        color: #7a1f1b;
+        padding: 10px 14px;
+        border-radius: 4px;
+        margin-bottom: 10px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-top: 16px;
+      }
+      button {
+        padding: 8px 16px;
+        border-radius: 4px;
+        border: 1px solid #dddbda;
+        background: #fff;
+        color: #0176d3;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      button.primary {
+        background: #0176d3;
+        border-color: #0176d3;
+        color: #fff;
+      }
+      button[disabled] {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      a {
+        color: #0176d3;
+        cursor: pointer;
+      }
+      .muted {
+        color: #5c5c5c;
+        font-size: 12px;
+      }
+      .bar {
+        height: 8px;
+        background: #e5e5e5;
+        border-radius: 4px;
+        overflow: hidden;
+        margin: 8px 0 4px;
+      }
+      .bar div {
+        height: 100%;
+        background: #0176d3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="note">
+      MOCKUP ONLY: sample data, nothing is connected to an org. Click the three
+      steps to move between screens.
+    </div>
+    <div class="header">
+      <small>Report Manager</small>
+      <h1>Folder sharing</h1>
+    </div>
+    <div class="page">
+      <div class="steps">
+        <div class="step active" data-step="1">1. Choose</div>
+        <div class="step" data-step="2">2. Review and confirm</div>
+        <div class="step" data-step="3">3. Results</div>
+      </div>
+
+      <div class="panel active" id="p1">
+        <div class="card">
+          <h2>What to change</h2>
+          <div class="body">
+            <div class="fields">
+              <div>
+                <label class="l" for="act">Action</label
+                ><select id="act">
+                  <option>Give or change access</option>
+                  <option>Remove access</option>
+                </select>
+              </div>
+              <div>
+                <label class="l" for="type">Share with</label
+                ><select id="type">
+                  <option>Public group</option>
+                  <option>Role</option>
+                  <option>Role and subordinates</option>
+                  <option>User</option>
+                </select>
+              </div>
+              <div>
+                <label class="l" for="who">Name</label
+                ><input
+                  type="text"
+                  id="who"
+                  value="Sales Managers"
+                  placeholder="Type to search"
+                />
+              </div>
+              <div>
+                <label class="l" for="lvl">Access</label
+                ><select id="lvl">
+                  <option>View</option>
+                  <option selected>Edit</option>
+                  <option>Manage</option>
+                </select>
+              </div>
+            </div>
+            <p class="muted">
+              Access is hidden when the action is Remove access.
+            </p>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Folders &middot; 3 selected</h2>
+          <div class="body">
+            <input
+              type="text"
+              placeholder="Filter folders by name"
+              aria-label="Filter folders"
+            />
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" aria-label="Select all" /></th>
+                    <th>Folder</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <input type="checkbox" checked aria-label="Select" />
+                    </td>
+                    <td>Sales Reports</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <input type="checkbox" checked aria-label="Select" />
+                    </td>
+                    <td>Service Reports</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <input type="checkbox" checked aria-label="Select" />
+                    </td>
+                    <td>Archive 2022</td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" aria-label="Select" /></td>
+                    <td>Marketing Reports</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="muted">
+              Public Reports is not listed. Salesforce has no sharing for it. No
+              folder starts ticked.
+            </p>
+            <div class="row">
+              <button class="primary" onclick="go(2)">
+                Review changes (3)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="p2">
+        <div class="card">
+          <h2>Give Sales Managers (public group) Edit access to 3 folders</h2>
+          <div class="body">
+            <div class="warn">
+              <strong>This changes who can see and change reports.</strong>
+              Removing or lowering access can lock people out, including you.
+            </div>
+            <div class="warn">
+              <strong
+                >"Public" folder access is not shown or changed here.</strong
+              >
+              A folder set to Public in its own settings stays open to everyone
+              it was open to.
+            </div>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Folder</th>
+                    <th>Access now</th>
+                    <th>After</th>
+                    <th>What happens</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Sales Reports</td>
+                    <td>None</td>
+                    <td>Edit</td>
+                    <td>Share added</td>
+                  </tr>
+                  <tr>
+                    <td>Service Reports</td>
+                    <td>View</td>
+                    <td>Edit</td>
+                    <td>Level changed</td>
+                  </tr>
+                  <tr>
+                    <td>Archive 2022</td>
+                    <td>Edit</td>
+                    <td>Edit</td>
+                    <td>No change, will be skipped</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Download the current sharing first. It is your record for putting
+              things back.
+            </p>
+            <div class="row">
+              <button onclick="dl()">Download current sharing (CSV)</button
+              ><span id="dlok" style="display: none"
+                >&#10003; Downloaded: folder-sharing-2026-12-16.csv</span
+              >
+            </div>
+            <div class="row">
+              <button onclick="go(1)">Back</button
+              ><button class="primary" id="confirm" disabled onclick="go(3)">
+                Change 2 folders
+              </button>
+            </div>
+            <p class="muted">
+              The CSV lists every share on the selected folders, not only the
+              one being changed.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="p3">
+        <div class="card">
+          <h2>Results</h2>
+          <div class="body">
+            <p class="muted">
+              Mockup only, show state: <a onclick="st('run')">Running</a> |
+              <a onclick="st('fin')">Finished</a> |
+              <a onclick="st('stop')">Stopped</a>
+            </p>
+            <div class="sub" id="sub-run">
+              <strong>Changing sharing... 10 of 24 folders processed</strong>
+              <div class="bar"><div style="width: 42%"></div></div>
+              <div class="muted">
+                9 changed, 1 failed so far. Folders are changed 10 at a time.
+                Keep this page open until it finishes.
+              </div>
+              <div class="row">
+                <button onclick="st('stop')">Stop after this batch</button
+                ><button disabled>Download results CSV</button>
+              </div>
+            </div>
+            <div class="sub active" id="sub-fin">
+              <strong>1 changed, 1 failed, 1 skipped</strong>
+              <div class="bar"><div style="width: 100%"></div></div>
+              <div class="muted">3 of 3 processed</div>
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Folder</th>
+                      <th>Result</th>
+                      <th>Details</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Sales Reports</td>
+                      <td>&#10003; Changed</td>
+                      <td>Share added</td>
+                    </tr>
+                    <tr>
+                      <td>Service Reports</td>
+                      <td><strong>&#10007; Failed</strong></td>
+                      <td>Sample reason: you cannot manage this folder.</td>
+                    </tr>
+                    <tr>
+                      <td>Archive 2022</td>
+                      <td>&ndash; Skipped</td>
+                      <td>Already Edit</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="row">
+                <button>Download results CSV</button
+                ><button class="primary" onclick="go(1)">
+                  Back to Folder sharing
+                </button>
+              </div>
+            </div>
+            <div class="sub" id="sub-stop">
+              <strong>Stopped. 9 changed, 1 failed, 14 not changed</strong>
+              <div class="bar"><div style="width: 42%"></div></div>
+              <div class="muted">
+                10 of 24 processed before you stopped. The other folders are as
+                they were.
+              </div>
+              <div class="row">
+                <button>Download results CSV</button
+                ><button class="primary" onclick="go(1)">
+                  Back to Folder sharing
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      function go(n) {
+        document.querySelectorAll(".panel").forEach(function (p) {
+          p.classList.remove("active");
+        });
+        document.getElementById("p" + n).classList.add("active");
+        document.querySelectorAll(".step").forEach(function (s) {
+          s.classList.toggle("active", s.dataset.step == n);
+        });
+      }
+      document.querySelectorAll(".step").forEach(function (s) {
+        s.onclick = function () {
+          go(s.dataset.step);
+        };
+      });
+      function st(k) {
+        ["run", "fin", "stop"].forEach(function (n) {
+          document
+            .getElementById("sub-" + n)
+            .classList.toggle("active", n === k);
+        });
+      }
+      function dl() {
+        document.getElementById("dlok").style.display = "inline";
+        document.getElementById("confirm").disabled = false;
+      }
+    </script>
+  </body>
+</html>

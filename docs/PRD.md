@@ -138,11 +138,25 @@ Acceptance:
 
 As an admin, I want to change who can access several folders at once.
 
-- Select several folders.
-- Add a share for a user, role or group, with a level of View, Edit or Manage. Or remove an existing share.
-- Preview the change for every folder, then confirm, then a result line per folder.
+Draft, waiting for mockup approval ([folder-sharing.html](mockups/folder-sharing.html)). Based on the
+[sharing spike](SPIKE-SHARING.md).
 
-Acceptance: sharing on each selected folder matches what the preview showed. Folders where the change fails are listed with the reason.
+- Select several folders. None start ticked. Public Reports is not listed, because it has no sharing.
+- Choose one action for one recipient (user, role, role and subordinates, or public group):
+  - Give or change access: View, Edit or Manage.
+  - Remove access.
+- Review every folder before changing anything: access now, access after, and what will happen (share added, level
+  changed, share removed, or no change and skipped).
+- Warnings: this changes who can see reports, and the folder's "Public" setting is not shown or changed.
+- The admin downloads a CSV of the current sharing on the selected folders before the change button turns on.
+- Folders change 10 at a time, with a progress bar and a Stop button, then a result line per folder.
+
+Acceptance:
+
+- Sharing on each selected folder matches what the review showed.
+- A failure on one folder does not stop the others, and shows the reason.
+- A folder that needs no change is not called.
+- Still to check: sharing with a single user, and running as a non-admin.
 
 ## 6a. The app
 
