@@ -37,10 +37,13 @@ Phase 1 works. You can search for unused reports by time frame, folder and inact
 you pick: preview, CSV backup, typed confirmation, and a results list. Deletes run 25 at a time with a progress
 bar and a Stop button. Moving reports and changing folder sharing are next.
 
+Moving reports is being designed. A test showed that Salesforce resets a report's last-run date when it is moved
+([details](docs/SPIKE-MOVE.md)), so the move screen will warn about it and save the old dates first.
+
 | Phase | What                              | Status                                  |
 | ----- | --------------------------------- | --------------------------------------- |
 | 1     | Find unused reports, bulk delete  | Done. Tested in a Developer Edition org |
-| 2     | Bulk move reports between folders | Planned                                 |
+| 2     | Bulk move reports between folders | In design                               |
 | 3     | Bulk change folder sharing        | Planned                                 |
 
 Dashboards are a possible later addition.

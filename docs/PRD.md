@@ -116,11 +116,24 @@ Acceptance:
 
 As an admin, I want to move every report from one folder to another in one step.
 
-- Pick a source folder and a destination folder.
-- Optionally tick individual reports instead of moving everything.
-- Preview, then confirm, then a result line per report (same pattern as delete).
+Draft, waiting for mockup approval ([move-reports.html](mockups/move-reports.html)). Based on the
+[move spike](SPIKE-MOVE.md).
 
-Acceptance: after a move, the reports appear in the destination folder, and their links and schedules still work.
+- Pick a source folder and a destination folder. They cannot be the same.
+- All reports in the source folder start ticked. Untick any to leave behind.
+- Review before moving, with warnings that:
+  - **Last-run dates are reset to the time of the move.** Salesforce does this and the app cannot prevent it.
+  - Who can see the reports may change, because access comes from the folder.
+  - Any report whose name already exists in the destination is marked.
+- The admin downloads a CSV of the list, with the old last-run dates, before the Move button turns on.
+- Reports move in batches of 10, with a progress bar and a Stop button, then a result line per report.
+
+Acceptance:
+
+- After a move, the reports appear in the destination folder with the same id, so links still work.
+- A failure on one report does not stop the others.
+- Only reports the signed-in admin can see are moved.
+- Still to check: subscriptions and schedules on a moved report.
 
 ### Phase 3: Bulk folder sharing
 
@@ -185,7 +198,7 @@ Report Manager ships as its own **Lightning app** so admins can find it in the A
 | Reports in other people's private folders may not be visible to the admin running the tool              | Check which permission is needed (for example View All Data) and document it                                                                                                                                                                                                                                                                                                    |
 | Some report types or formats may not be deletable through the API                                       | Test with a few types; show a clear failure reason in the results                                                                                                                                                                                                                                                                                                               |
 | The "last run" date may not be updated by every kind of use (API runs, scheduled runs, embedded charts) | Confirm what the field covers and say so in the screen's help text                                                                                                                                                                                                                                                                                                              |
-| Moving a report may break links someone saved                                                           | Warn in the preview; confirm what the API does                                                                                                                                                                                                                                                                                                                                  |
+| Moving a report may break links someone saved                                                           | The spike showed the id is kept, so links by id still work. It also showed the move resets the last-run date (see [SPIKE-MOVE.md](SPIKE-MOVE.md))                                                                                                                                                                                                                               |
 
 ## 10. Success measures
 
