@@ -34,6 +34,9 @@ assign the `Report_Manager_Admin` permission set to the admins who will use it.
 **Only give that permission set to admins.** Deletes, moves and sharing changes run as the admin set on the
 connection, not as the person clicking.
 
+After deploying a new version, reload the app with Ctrl+Shift+R. Salesforce caches screen code, and an old screen can
+fail against new Apex. If you rename your org's My Domain, update the connection (see the setup guide).
+
 ## Status
 
 Phase 1 works. You can search for unused reports by time frame, folder and inactive creators, then delete the ones
