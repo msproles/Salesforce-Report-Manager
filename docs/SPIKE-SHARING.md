@@ -29,8 +29,13 @@ All under `/services/data/v68.0/folders/{folderId}`.
 - A built-in folder (Einstein Bot Reports) accepted a share.
 - A malformed id anywhere in one `POST` rejected the whole request.
 
+## Checked while building
+
+- Sharing with a single user works.
+- A role and "role and subordinates" on the same role are two separate shares.
+- `share-recipients` returned public groups but no users or roles, so the app searches those records itself.
+
 ## Not tested
 
-- Sharing with a single user.
 - Running as a non-admin, or on a folder the caller cannot manage.
 - Removing the access of the person doing the removing.

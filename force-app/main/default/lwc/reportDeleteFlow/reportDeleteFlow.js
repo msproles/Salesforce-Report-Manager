@@ -1,6 +1,12 @@
 import { LightningElement, api } from "lwc";
 import deleteReports from "@salesforce/apex/ReportDeleteController.deleteReports";
-import { toCsv, downloadCsv, today, reduceError } from "c/reportUtils";
+import {
+  toCsv,
+  downloadCsv,
+  runInBatches,
+  today,
+  reduceError
+} from "c/reportUtils";
 
 const BATCH_SIZE = 25;
 const CONFIRM_WORD = "DELETE";
@@ -214,7 +220,7 @@ export default class ReportDeleteFlow extends LightningElement {
     this.errorMessage = "";
     this.runState = "running";
     this.step = "results";
-    this.processBatch(0);
+    this.processRows();
   }
 
   handleStop() {
@@ -225,24 +231,17 @@ export default class ReportDeleteFlow extends LightningElement {
     this.dispatchEvent(new CustomEvent("done"));
   }
 
-  // Sends one batch, then the next, until every report is done or the admin stops it.
-  processBatch(start) {
-    if (this.stopRequested || start >= this.count) {
-      this.finish();
-      return Promise.resolve();
-    }
-    const batch = this.rows.slice(start, start + BATCH_SIZE);
-    return deleteReports({ reportIds: batch.map((row) => row.id) })
-      .then((results) => {
-        this.recordResults(batch, results);
-        return this.processBatch(start + BATCH_SIZE);
-      })
-      .catch((error) => {
-        // The call itself failed, so something is wrong for every batch. Stop rather than keep trying.
+  // Sends the reports in batches until every one is done or the admin stops it.
+  processRows() {
+    return runInBatches(this.rows, BATCH_SIZE, {
+      send: (batch) => deleteReports({ reportIds: batch.map((row) => row.id) }),
+      record: (batch, results) => this.recordResults(batch, results),
+      fail: (batch, error) => {
         this.recordFailure(batch, reduceError(error));
         this.errorMessage = `Stopped because of an error: ${reduceError(error)}`;
-        this.finish();
-      });
+      },
+      shouldStop: () => this.stopRequested
+    }).then(() => this.finish());
   }
 
   recordResults(batch, results) {

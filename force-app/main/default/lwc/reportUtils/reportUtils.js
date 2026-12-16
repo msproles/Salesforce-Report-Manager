@@ -45,3 +45,24 @@ export function reduceError(error) {
     error?.body?.message || error?.message || "Something went wrong. Try again."
   );
 }
+
+// Sends items in batches, one after another, until all are sent or shouldStop() says to stop.
+// A call that fails outright is passed to fail() and ends the run, because the next one would fail too.
+export function runInBatches(items, size, { send, record, fail, shouldStop }) {
+  const next = (start) => {
+    if (start >= items.length || (shouldStop && shouldStop())) {
+      return Promise.resolve();
+    }
+    const batch = items.slice(start, start + size);
+    return send(batch).then(
+      (response) => {
+        record(batch, response);
+        return next(start + size);
+      },
+      (error) => {
+        fail(batch, error);
+      }
+    );
+  };
+  return next(0);
+}

@@ -31,6 +31,9 @@ Analytics API in your own org
 ([docs/NAMED-CREDENTIAL-SETUP.md](docs/NAMED-CREDENTIAL-SETUP.md)), deploy `force-app` with the Salesforce CLI, and
 assign the `Report_Manager_Admin` permission set to the admins who will use it.
 
+**Only give that permission set to admins.** Deletes, moves and sharing changes run as the admin set on the
+connection, not as the person clicking.
+
 ## Status
 
 Phase 1 works. You can search for unused reports by time frame, folder and inactive creators, then delete the ones
@@ -41,14 +44,15 @@ Phase 2 works too. The Move Reports screen moves reports from one folder to anot
 a report's last-run date when it is moved ([details](docs/SPIKE-MOVE.md)), so the screen warns about that and has
 you download the old dates first.
 
-Changing sharing on several folders at once is being designed
-([test results](docs/SPIKE-SHARING.md), [mockup](docs/mockups/folder-sharing.html)).
+A Folder Sharing screen is built and passes its automated tests, and is being checked by hand. It gives, changes
+or removes one user's, role's or group's access on several folders at once, after showing the before and after for
+each ([test results](docs/SPIKE-SHARING.md)).
 
 | Phase | What                              | Status                                  |
 | ----- | --------------------------------- | --------------------------------------- |
 | 1     | Find unused reports, bulk delete  | Done. Tested in a Developer Edition org |
 | 2     | Bulk move reports between folders | Done. Tested in a Developer Edition org |
-| 3     | Bulk change folder sharing        | In design                               |
+| 3     | Bulk change folder sharing        | Built, being checked                    |
 
 Dashboards are a possible later addition.
 

@@ -18,6 +18,10 @@
         <apexClass>ReportMoveController</apexClass>
         <enabled>true</enabled>
     </classAccesses>
+    <classAccesses>
+        <apexClass>ReportSharingController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <externalCredentialPrincipalAccesses>
         <enabled>true</enabled>
         <externalCredentialPrincipal
@@ -31,6 +35,10 @@
     </tabSettings>
     <tabSettings>
         <tab>Move_Reports</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>Folder_Sharing</tab>
         <visibility>Visible</visibility>
     </tabSettings>
 </PermissionSet>
