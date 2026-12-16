@@ -27,7 +27,7 @@ private class ReportFinderControllerTest {
     filter.monthsNotRun = 6;
 
     ReportFinderService.Result result = ReportFinderController.findReports(
-      filter
+      JSON.serialize(filter)
     );
 
     Assert.areEqual(1, result.rows.size());
@@ -39,7 +39,7 @@ private class ReportFinderControllerTest {
     ReportFinderService.Filter filter = new ReportFinderService.Filter();
     filter.monthsNotRun = 0;
     try {
-      ReportFinderController.findReports(filter);
+      ReportFinderController.findReports(JSON.serialize(filter));
       Assert.fail('Expected an AuraHandledException');
     } catch (AuraHandledException e) {
       Assert.areEqual('Months must be 1 or more.', e.getMessage());
@@ -51,11 +51,27 @@ private class ReportFinderControllerTest {
     ReportFinderService.Filter filter = new ReportFinderService.Filter();
     filter.folderId = 'bad';
     try {
-      ReportFinderController.findReports(filter);
+      ReportFinderController.findReports(JSON.serialize(filter));
       Assert.fail('Expected an AuraHandledException');
     } catch (AuraHandledException e) {
       Assert.areEqual('That folder is not valid.', e.getMessage());
     }
+  }
+
+  @IsTest
+  static void textThatIsNotJsonIsExplained() {
+    try {
+      ReportFinderController.findReports('{oops');
+      Assert.fail('Expected an AuraHandledException');
+    } catch (AuraHandledException e) {
+      Assert.areEqual('The search could not be read.', e.getMessage());
+    }
+  }
+
+  @IsTest
+  static void noTextMeansNoFilters() {
+    ReportFinderService.mockReports = new List<Report>{ makeReport('Any') };
+    Assert.areEqual(1, ReportFinderController.findReports(null).rows.size());
   }
 
   @IsTest

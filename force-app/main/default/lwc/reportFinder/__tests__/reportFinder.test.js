@@ -45,6 +45,9 @@ function flushPromises(rounds = 10) {
     : Promise.resolve().then(() => flushPromises(rounds - 1));
 }
 
+// The filters go to Apex as JSON text.
+const sentFilter = () => JSON.parse(findReports.mock.calls[0][0].filterJson);
+
 function mount() {
   const element = createElement("c-report-finder", { is: ReportFinder });
   document.body.appendChild(element);
@@ -117,13 +120,11 @@ describe("c-report-finder", () => {
     await flushPromises();
     await find(element);
 
-    expect(findReports).toHaveBeenCalledWith({
-      filter: {
-        monthsNotRun: 6,
-        includeNeverRun: true,
-        createdByInactiveOnly: false,
-        folderId: null
-      }
+    expect(sentFilter()).toEqual({
+      monthsNotRun: 6,
+      includeNeverRun: true,
+      createdByInactiveOnly: false,
+      folderId: null
     });
   });
 
@@ -136,13 +137,11 @@ describe("c-report-finder", () => {
     change(element, "inactive", { checked: true });
     await find(element);
 
-    expect(findReports).toHaveBeenCalledWith({
-      filter: {
-        monthsNotRun: 12,
-        includeNeverRun: false,
-        createdByInactiveOnly: true,
-        folderId: "00l000000000001"
-      }
+    expect(sentFilter()).toEqual({
+      monthsNotRun: 12,
+      includeNeverRun: false,
+      createdByInactiveOnly: true,
+      folderId: "00l000000000001"
     });
   });
 
@@ -152,7 +151,7 @@ describe("c-report-finder", () => {
     change(element, "months", { value: "any" });
     await find(element);
 
-    expect(findReports.mock.calls[0][0].filter.monthsNotRun).toBeNull();
+    expect(sentFilter().monthsNotRun).toBeNull();
   });
 
   it("uses the custom number of months", async () => {
@@ -163,7 +162,7 @@ describe("c-report-finder", () => {
     change(element, "customMonths", { value: "18" });
     await find(element);
 
-    expect(findReports.mock.calls[0][0].filter.monthsNotRun).toBe(18);
+    expect(sentFilter().monthsNotRun).toBe(18);
   });
 
   it("does not search when the custom months are not valid", async () => {

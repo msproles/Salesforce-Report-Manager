@@ -148,19 +148,19 @@
     <lightning-card>
       <div slot="title" data-id="reviewTitle">{reviewTitle}</div>
       <div class="slds-var-p-horizontal_medium">
+        <!-- prettier-ignore -->
         <div
           class="slds-notify slds-notify_alert slds-alert_warning slds-var-m-bottom_x-small"
           role="alert"
         >
-          <strong>This changes who can see and change reports.</strong
-          >&nbsp;Removing or lowering access can lock people out, including you.
+          <strong>This changes who can see and change reports.</strong>&nbsp;Removing or lowering access can lock people out, including you.
         </div>
+        <!-- prettier-ignore -->
         <div
           class="slds-notify slds-notify_alert slds-alert_warning"
           role="alert"
         >
-          <strong>"Public" folder access is not shown or changed here.</strong
-          >&nbsp;A folder set to Public in its own settings stays open to
+          <strong>"Public" folder access is not shown or changed here.</strong>&nbsp;A folder set to Public in its own settings stays open to
           everyone it was open to.
         </div>
         <table
@@ -198,9 +198,9 @@
             onclick={handleDownloadSharing}
           ></lightning-button>
           <template lwc:if={backupFileName}>
+            <!-- prettier-ignore -->
             <span class="slds-var-m-left_small slds-text-color_success"
-              >&#10003; Downloaded: {backupFileName}</span
-            >
+              >&#10003; Downloaded: {backupFileName}</span>
           </template>
         </div>
         <div class="slds-var-m-vertical_medium">

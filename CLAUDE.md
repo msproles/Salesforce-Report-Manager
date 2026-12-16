@@ -19,6 +19,8 @@ sharing). Requirements are in `docs/PRD.md`. Read it before building anything.
 - **Ask before pushing:** show the commit and push commands and wait for a yes.
 - **Plain writing:** short, clear sentences. No filler words like "leverage", "seamless" or "robust".
 - **Only real features:** do not describe anything in docs as built until it is built and tested.
+- **Screen to Apex:** do not pass a custom object to an `@AuraEnabled` method; its fields arrived empty. Send simple
+  values, lists, or JSON text. Apex and Jest tests each check one side only, so confirm every screen action by hand.
 - **Check screens in the org:** Jest tests do not cover the app page. Components on a Lightning page are named
   `c:componentName` (a bare name deploys but renders nothing). After deploying a screen, have Michael open it.
 - **No secrets:** never commit credentials, tokens or auth URLs.

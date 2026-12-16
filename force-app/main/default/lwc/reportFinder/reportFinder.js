@@ -159,12 +159,12 @@ export default class ReportFinder extends LightningElement {
     this.errorMessage = "";
     this.selectedIds = [];
     findReports({
-      filter: {
+      filterJson: JSON.stringify({
         monthsNotRun,
         includeNeverRun: this.includeNeverRun,
         createdByInactiveOnly: this.createdByInactiveOnly,
         folderId: this.folder === ALL_FOLDERS ? null : this.folder
-      }
+      })
     })
       .then((result) => {
         this.rows = result.rows.map(toTableRow);

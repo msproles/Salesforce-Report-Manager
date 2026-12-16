@@ -1,11 +1,11 @@
 {
   "runDir": "C:\\Users\\mspro\\GitHub\\Salesforce-Report-Manager\\",
   "violationCounts": {
-    "total": 60,
+    "total": 62,
     "sev1": 0,
     "sev2": 0,
     "sev3": 1,
-    "sev4": 56,
+    "sev4": 58,
     "sev5": 3
   },
   "versions": {
@@ -13,91 +13,10 @@
     "retire-js": "0.40.0",
     "regex": "0.41.0",
     "eslint": "0.48.0",
-    "cpd": "0.48.0",
-    "pmd": "0.48.0"
+    "pmd": "0.48.0",
+    "cpd": "0.48.0"
   },
   "violations": [
-    {
-      "rule": "DetectCopyPasteForJavascript",
-      "engine": "cpd",
-      "severity": 5,
-      "tags": ["Recommended", "Design", "Javascript"],
-      "primaryLocationIndex": 0,
-      "locations": [
-        {
-          "file": "force-app\\main\\default\\lwc\\folderSharing\\folderSharing.js",
-          "startLine": 466,
-          "startColumn": 27,
-          "endLine": 489,
-          "endColumn": 24
-        },
-        {
-          "file": "force-app\\main\\default\\lwc\\reportMover\\reportMover.js",
-          "startLine": 361,
-          "startColumn": 33,
-          "endLine": 384,
-          "endColumn": 24
-        }
-      ],
-      "message": "Duplicate code detected for language 'javascript'. Found 2 code locations containing the same block of code consisting of 167 tokens across 24 lines.",
-      "resources": [
-        "https://docs.pmd-code.org/latest/pmd_userdocs_cpd.html#refactoring-duplicates"
-      ]
-    },
-    {
-      "rule": "DetectCopyPasteForJavascript",
-      "engine": "cpd",
-      "severity": 5,
-      "tags": ["Recommended", "Design", "Javascript"],
-      "primaryLocationIndex": 0,
-      "locations": [
-        {
-          "file": "force-app\\main\\default\\lwc\\reportDeleteFlow\\reportDeleteFlow.js",
-          "startLine": 260,
-          "startColumn": 73,
-          "endLine": 280,
-          "endColumn": 4
-        },
-        {
-          "file": "force-app\\main\\default\\lwc\\reportMover\\reportMover.js",
-          "startLine": 361,
-          "startColumn": 31,
-          "endLine": 381,
-          "endColumn": 4
-        }
-      ],
-      "message": "Duplicate code detected for language 'javascript'. Found 2 code locations containing the same block of code consisting of 159 tokens across 21 lines.",
-      "resources": [
-        "https://docs.pmd-code.org/latest/pmd_userdocs_cpd.html#refactoring-duplicates"
-      ]
-    },
-    {
-      "rule": "DetectCopyPasteForJavascript",
-      "engine": "cpd",
-      "severity": 5,
-      "tags": ["Recommended", "Design", "Javascript"],
-      "primaryLocationIndex": 0,
-      "locations": [
-        {
-          "file": "force-app\\main\\default\\lwc\\folderSharing\\folderSharing.js",
-          "startLine": 466,
-          "startColumn": 27,
-          "endLine": 486,
-          "endColumn": 4
-        },
-        {
-          "file": "force-app\\main\\default\\lwc\\reportDeleteFlow\\reportDeleteFlow.js",
-          "startLine": 260,
-          "startColumn": 75,
-          "endLine": 280,
-          "endColumn": 4
-        }
-      ],
-      "message": "Duplicate code detected for language 'javascript'. Found 2 code locations containing the same block of code consisting of 157 tokens across 21 lines.",
-      "resources": [
-        "https://docs.pmd-code.org/latest/pmd_userdocs_cpd.html#refactoring-duplicates"
-      ]
-    },
     {
       "rule": "ApexUnitTestClassShouldHaveRunAs",
       "engine": "pmd",
@@ -469,7 +388,47 @@
           "file": "force-app\\main\\default\\classes\\ReportFinderControllerTest.cls",
           "startLine": 62,
           "startColumn": 10,
-          "endLine": 65,
+          "endLine": 69,
+          "endColumn": 4
+        }
+      ],
+      "message": "Apex unit test classes should have at least one System.runAs() call",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas"
+      ]
+    },
+    {
+      "rule": "ApexUnitTestClassShouldHaveRunAs",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": ["Recommended", "BestPractices", "Apex"],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "force-app\\main\\default\\classes\\ReportFinderControllerTest.cls",
+          "startLine": 72,
+          "startColumn": 10,
+          "endLine": 75,
+          "endColumn": 4
+        }
+      ],
+      "message": "Apex unit test classes should have at least one System.runAs() call",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas"
+      ]
+    },
+    {
+      "rule": "ApexUnitTestClassShouldHaveRunAs",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": ["Recommended", "BestPractices", "Apex"],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "force-app\\main\\default\\classes\\ReportFinderControllerTest.cls",
+          "startLine": 78,
+          "startColumn": 10,
+          "endLine": 81,
           "endColumn": 4
         }
       ],
@@ -969,11 +928,11 @@
           "file": "force-app\\main\\default\\classes\\ReportSharingService.cls",
           "startLine": 5,
           "startColumn": 21,
-          "endLine": 398,
+          "endLine": 413,
           "endColumn": 2
         }
       ],
-      "message": "The class 'ReportSharingService' has a total cyclomatic complexity of 58 (highest 9).",
+      "message": "The class 'ReportSharingService' has a total cyclomatic complexity of 61 (highest 6).",
       "resources": [
         "https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_design.html#cyclomaticcomplexity"
       ]
@@ -987,9 +946,9 @@
       "locations": [
         {
           "file": "force-app\\main\\default\\classes\\ReportSharingServiceTest.cls",
-          "startLine": 121,
+          "startLine": 131,
           "startColumn": 10,
-          "endLine": 129,
+          "endLine": 139,
           "endColumn": 4
         }
       ],
@@ -1007,9 +966,9 @@
       "locations": [
         {
           "file": "force-app\\main\\default\\classes\\ReportSharingServiceTest.cls",
-          "startLine": 132,
+          "startLine": 142,
           "startColumn": 10,
-          "endLine": 138,
+          "endLine": 148,
           "endColumn": 4
         }
       ],
@@ -1027,9 +986,9 @@
       "locations": [
         {
           "file": "force-app\\main\\default\\classes\\ReportSharingServiceTest.cls",
-          "startLine": 141,
+          "startLine": 151,
           "startColumn": 10,
-          "endLine": 147,
+          "endLine": 157,
           "endColumn": 4
         }
       ],
@@ -1047,9 +1006,9 @@
       "locations": [
         {
           "file": "force-app\\main\\default\\classes\\ReportSharingServiceTest.cls",
-          "startLine": 150,
+          "startLine": 160,
           "startColumn": 10,
-          "endLine": 156,
+          "endLine": 166,
           "endColumn": 4
         }
       ],
@@ -1067,9 +1026,9 @@
       "locations": [
         {
           "file": "force-app\\main\\default\\classes\\ReportSharingServiceTest.cls",
-          "startLine": 159,
+          "startLine": 169,
           "startColumn": 10,
-          "endLine": 163,
+          "endLine": 173,
           "endColumn": 4
         }
       ],
@@ -1087,9 +1046,9 @@
       "locations": [
         {
           "file": "force-app\\main\\default\\classes\\ReportSharingServiceTest.cls",
-          "startLine": 166,
+          "startLine": 176,
           "startColumn": 10,
-          "endLine": 180,
+          "endLine": 190,
           "endColumn": 4
         }
       ],
@@ -1107,9 +1066,9 @@
       "locations": [
         {
           "file": "force-app\\main\\default\\classes\\ReportSharingServiceTest.cls",
-          "startLine": 183,
+          "startLine": 193,
           "startColumn": 10,
-          "endLine": 202,
+          "endLine": 212,
           "endColumn": 4
         }
       ],
@@ -1127,9 +1086,9 @@
       "locations": [
         {
           "file": "force-app\\main\\default\\classes\\ReportSharingServiceTest.cls",
-          "startLine": 205,
+          "startLine": 215,
           "startColumn": 10,
-          "endLine": 214,
+          "endLine": 224,
           "endColumn": 4
         }
       ],
@@ -1147,9 +1106,9 @@
       "locations": [
         {
           "file": "force-app\\main\\default\\classes\\ReportSharingServiceTest.cls",
-          "startLine": 217,
+          "startLine": 227,
           "startColumn": 10,
-          "endLine": 248,
+          "endLine": 264,
           "endColumn": 4
         }
       ],
@@ -1167,9 +1126,9 @@
       "locations": [
         {
           "file": "force-app\\main\\default\\classes\\ReportSharingServiceTest.cls",
-          "startLine": 251,
+          "startLine": 267,
           "startColumn": 10,
-          "endLine": 261,
+          "endLine": 277,
           "endColumn": 4
         }
       ],
@@ -1187,9 +1146,9 @@
       "locations": [
         {
           "file": "force-app\\main\\default\\classes\\ReportSharingServiceTest.cls",
-          "startLine": 264,
+          "startLine": 280,
           "startColumn": 10,
-          "endLine": 278,
+          "endLine": 294,
           "endColumn": 4
         }
       ],
@@ -1207,9 +1166,9 @@
       "locations": [
         {
           "file": "force-app\\main\\default\\classes\\ReportSharingServiceTest.cls",
-          "startLine": 281,
+          "startLine": 297,
           "startColumn": 10,
-          "endLine": 288,
+          "endLine": 304,
           "endColumn": 4
         }
       ],
@@ -1227,15 +1186,96 @@
       "locations": [
         {
           "file": "force-app\\main\\default\\classes\\ReportSharingServiceTest.cls",
-          "startLine": 320,
+          "startLine": 336,
           "startColumn": 10,
-          "endLine": 361,
+          "endLine": 386,
           "endColumn": 4
         }
       ],
       "message": "Apex unit test classes should have at least one System.runAs() call",
       "resources": [
         "https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas"
+      ]
+    },
+    {
+      "rule": "DetectCopyPasteForJavascript",
+      "engine": "cpd",
+      "severity": 5,
+      "tags": ["Recommended", "Design", "Javascript"],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "force-app\\main\\default\\lwc\\folderSharing\\folderSharing.js",
+          "startLine": 466,
+          "startColumn": 27,
+          "endLine": 489,
+          "endColumn": 24
+        },
+        {
+          "file": "force-app\\main\\default\\lwc\\reportMover\\reportMover.js",
+          "startLine": 361,
+          "startColumn": 33,
+          "endLine": 384,
+          "endColumn": 24
+        }
+      ],
+      "message": "Duplicate code detected for language 'javascript'. Found 2 code locations containing the same block of code consisting of 167 tokens across 24 lines.",
+      "resources": [
+        "https://docs.pmd-code.org/latest/pmd_userdocs_cpd.html#refactoring-duplicates"
+      ]
+    },
+    {
+      "rule": "DetectCopyPasteForJavascript",
+      "engine": "cpd",
+      "severity": 5,
+      "tags": ["Recommended", "Design", "Javascript"],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "force-app\\main\\default\\lwc\\reportDeleteFlow\\reportDeleteFlow.js",
+          "startLine": 260,
+          "startColumn": 73,
+          "endLine": 280,
+          "endColumn": 4
+        },
+        {
+          "file": "force-app\\main\\default\\lwc\\reportMover\\reportMover.js",
+          "startLine": 361,
+          "startColumn": 31,
+          "endLine": 381,
+          "endColumn": 4
+        }
+      ],
+      "message": "Duplicate code detected for language 'javascript'. Found 2 code locations containing the same block of code consisting of 159 tokens across 21 lines.",
+      "resources": [
+        "https://docs.pmd-code.org/latest/pmd_userdocs_cpd.html#refactoring-duplicates"
+      ]
+    },
+    {
+      "rule": "DetectCopyPasteForJavascript",
+      "engine": "cpd",
+      "severity": 5,
+      "tags": ["Recommended", "Design", "Javascript"],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "force-app\\main\\default\\lwc\\folderSharing\\folderSharing.js",
+          "startLine": 466,
+          "startColumn": 27,
+          "endLine": 486,
+          "endColumn": 4
+        },
+        {
+          "file": "force-app\\main\\default\\lwc\\reportDeleteFlow\\reportDeleteFlow.js",
+          "startLine": 260,
+          "startColumn": 75,
+          "endLine": 280,
+          "endColumn": 4
+        }
+      ],
+      "message": "Duplicate code detected for language 'javascript'. Found 2 code locations containing the same block of code consisting of 157 tokens across 21 lines.",
+      "resources": [
+        "https://docs.pmd-code.org/latest/pmd_userdocs_cpd.html#refactoring-duplicates"
       ]
     }
   ]

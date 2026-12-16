@@ -119,12 +119,12 @@
     <lightning-card>
       <div slot="title" data-id="reviewTitle">{reviewTitle}</div>
       <div class="slds-var-p-horizontal_medium">
+        <!-- prettier-ignore -->
         <div
           class="slds-notify slds-notify_alert slds-alert_warning slds-var-m-bottom_x-small"
           role="alert"
         >
-          <strong>Last-run dates will be reset to today.</strong
-          >&nbsp;Salesforce does this on every move. These reports will not show
+          <strong>Last-run dates will be reset to today.</strong>&nbsp;Salesforce does this on every move. These reports will not show
           as unused again until your chosen time frame has passed. Delete what
           you do not need before you move.
         </div>
@@ -185,9 +185,9 @@
             onclick={handleDownloadList}
           ></lightning-button>
           <template lwc:if={backupFileName}>
+            <!-- prettier-ignore -->
             <span class="slds-var-m-left_small slds-text-color_success"
-              >&#10003; Downloaded: {backupFileName}</span
-            >
+              >&#10003; Downloaded: {backupFileName}</span>
           </template>
         </div>
         <div class="slds-var-m-vertical_medium">

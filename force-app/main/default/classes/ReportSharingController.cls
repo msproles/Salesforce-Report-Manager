@@ -49,17 +49,27 @@ public with sharing class ReportSharingController {
 
   /**
    * @description Changes one recipient's access on a batch of folders.
-   * @param request What to change, for at most 10 folders.
+   * @param folderIds At most 10 folders.
+   * @param changeJson JSON text of what to change.
    * @return One result per folder.
    */
   @AuraEnabled
   public static List<ReportSharingService.ChangeResult> changeSharing(
-    ReportSharingService.ChangeRequest request
+    List<Id> folderIds,
+    String changeJson
   ) {
     try {
-      return ReportSharingService.changeSharing(request);
+      ReportSharingService.ChangeRequest change = String.isBlank(changeJson)
+        ? null
+        : (ReportSharingService.ChangeRequest) JSON.deserialize(
+            changeJson,
+            ReportSharingService.ChangeRequest.class
+          );
+      return ReportSharingService.changeSharing(folderIds, change);
     } catch (ReportSharingService.SharingException e) {
       throw friendly(e.getMessage());
+    } catch (JSONException e) {
+      throw friendly('The change could not be read.');
     }
   }
 

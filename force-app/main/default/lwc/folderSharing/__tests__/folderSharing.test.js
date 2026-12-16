@@ -63,9 +63,9 @@ function currentSharing(sharesById = {}, errors = {}) {
 }
 
 function succeedExcept(failing = []) {
-  changeSharing.mockImplementation(({ request }) =>
+  changeSharing.mockImplementation(({ folderIds }) =>
     Promise.resolve(
-      request.folderIds.map((folderId) => ({
+      folderIds.map((folderId) => ({
         folderId,
         status: failing.includes(folderId) ? "Failed" : "Changed",
         message: failing.includes(folderId) ? "No access." : "Share added"
@@ -299,15 +299,17 @@ describe("c-folder-sharing", () => {
     const downloads = await run(element, ids);
 
     expect(getSharing).toHaveBeenCalledTimes(3);
-    expect(
-      changeSharing.mock.calls.map((c) => c[0].request.folderIds.length)
-    ).toEqual([10, 10, 3]);
-    expect(changeSharing.mock.calls[0][0].request).toMatchObject({
+    expect(changeSharing.mock.calls.map((c) => c[0].folderIds.length)).toEqual([
+      10, 10, 3
+    ]);
+    expect(JSON.parse(changeSharing.mock.calls[0][0].changeJson)).toEqual({
       removing: false,
       shareType: "group",
       recipientId: "g1",
       accessType: "view"
     });
+    // The ids are their own parameter, and the rest is JSON text: a nested object was lost on the way to Apex.
+    expect(changeSharing.mock.calls[0][0].folderIds).toHaveLength(10);
     expect(byId(element, "headline").textContent).toBe(
       "22 changed, 1 failed, 1 skipped"
     );
@@ -330,11 +332,11 @@ describe("c-folder-sharing", () => {
     getFolders.mockResolvedValue(makeFolders(15));
     let release;
     changeSharing.mockImplementationOnce(
-      ({ request }) =>
+      ({ folderIds }) =>
         new Promise((resolve) => {
           release = () =>
             resolve(
-              request.folderIds.map((folderId) => ({
+              folderIds.map((folderId) => ({
                 folderId,
                 status: "Changed"
               }))

@@ -250,12 +250,12 @@ export default class ReportMover extends LightningElement {
 
   reportsIn(folderId) {
     return findReports({
-      filter: {
+      filterJson: JSON.stringify({
         monthsNotRun: null,
         includeNeverRun: true,
         createdByInactiveOnly: false,
         folderId
-      }
+      })
     });
   }
 

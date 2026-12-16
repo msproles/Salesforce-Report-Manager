@@ -94,7 +94,6 @@ private class ReportSharingServiceTest {
     String level
   ) {
     ReportSharingService.ChangeRequest request = new ReportSharingService.ChangeRequest();
-    request.folderIds = new List<Id>{ folderId(1) };
     request.removing = removing;
     request.shareType = 'group';
     request.recipientId = groupId();
@@ -105,12 +104,23 @@ private class ReportSharingServiceTest {
   private static ReportSharingService.ChangeResult run(
     ReportSharingService.ChangeRequest request
   ) {
-    return ReportSharingService.changeSharing(request)[0];
+    return ReportSharingService.changeSharing(oneFolder(), request)[0];
+  }
+
+  private static List<Id> oneFolder() {
+    return new List<Id>{ folderId(1) };
   }
 
   private static String rejection(ReportSharingService.ChangeRequest request) {
+    return rejection(oneFolder(), request);
+  }
+
+  private static String rejection(
+    List<Id> folderIds,
+    ReportSharingService.ChangeRequest request
+  ) {
     try {
-      ReportSharingService.changeSharing(request);
+      ReportSharingService.changeSharing(folderIds, request);
       return null;
     } catch (ReportSharingService.SharingException e) {
       return e.getMessage();
@@ -172,7 +182,7 @@ private class ReportSharingServiceTest {
 
     ReportSharingService.ChangeRequest request = change(true, null);
     request.shareType = 'role';
-    request.recipientId = roleId;
+    request.recipientId = String.valueOf(roleId);
     Assert.areEqual('Skipped', run(request).status);
 
     request.shareType = 'roleAndSubordinates';
@@ -218,13 +228,19 @@ private class ReportSharingServiceTest {
     Assert.areEqual('Nothing was asked for.', rejection(null));
 
     ReportSharingService.ChangeRequest request = change(false, 'view');
-    request.folderIds = new List<Id>();
-    Assert.areEqual('Choose at least one folder.', rejection(request));
+    List<Id> ids = new List<Id>();
+    Assert.areEqual('Choose at least one folder.', rejection(ids, request));
 
     for (Integer i = 1; i <= ReportSharingService.MAX_PER_CALL + 1; i++) {
-      request.folderIds.add(folderId(i));
+      ids.add(folderId(i));
     }
-    Assert.areEqual('Handle at most 10 folders at a time.', rejection(request));
+    Assert.areEqual(
+      'Handle at most 10 folders at a time.',
+      rejection(ids, request)
+    );
+
+    request.recipientId = 'not-an-id';
+    Assert.areEqual('Choose a name from the list.', rejection(request));
 
     request = change(false, 'view');
     request.shareType = 'everyone';
@@ -322,7 +338,11 @@ private class ReportSharingServiceTest {
     mock(new List<Object>(), 1);
     Assert.areEqual(
       'Changed',
-      ReportSharingController.changeSharing(change(false, 'view'))[0].status
+      ReportSharingController.changeSharing(
+          oneFolder(),
+          JSON.serialize(change(false, 'view'))
+        )[0]
+        .status
     );
     Assert.areEqual(
       1,
@@ -343,7 +363,12 @@ private class ReportSharingServiceTest {
 
     List<String> messages = new List<String>();
     try {
-      ReportSharingController.changeSharing(null);
+      ReportSharingController.changeSharing(oneFolder(), '{oops');
+    } catch (AuraHandledException e) {
+      Assert.areEqual('The change could not be read.', e.getMessage());
+    }
+    try {
+      ReportSharingController.changeSharing(oneFolder(), null);
     } catch (AuraHandledException e) {
       messages.add(e.getMessage());
     }
