@@ -44,15 +44,14 @@ Phase 2 works too. The Move Reports screen moves reports from one folder to anot
 a report's last-run date when it is moved ([details](docs/SPIKE-MOVE.md)), so the screen warns about that and has
 you download the old dates first.
 
-A Folder Sharing screen is built and passes its automated tests, and is being checked by hand. It gives, changes
-or removes one user's, role's or group's access on several folders at once, after showing the before and after for
-each ([test results](docs/SPIKE-SHARING.md)).
+Phase 3 works as well. The Folder Sharing screen gives, changes or removes one user's, role's or group's access on
+several folders at once, after showing the before and after for each ([test results](docs/SPIKE-SHARING.md)).
 
 | Phase | What                              | Status                                  |
 | ----- | --------------------------------- | --------------------------------------- |
 | 1     | Find unused reports, bulk delete  | Done. Tested in a Developer Edition org |
 | 2     | Bulk move reports between folders | Done. Tested in a Developer Edition org |
-| 3     | Bulk change folder sharing        | Built, being checked                    |
+| 3     | Bulk change folder sharing        | Done. Tested in a Developer Edition org |
 
 Dashboards are a possible later addition.
 
