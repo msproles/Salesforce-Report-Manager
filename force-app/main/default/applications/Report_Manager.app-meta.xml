@@ -13,5 +13,6 @@
   <navType>Standard</navType>
   <tabs>Find_Unused_Reports</tabs>
   <tabs>Move_Reports</tabs>
+  <tabs>Folder_Sharing</tabs>
   <uiType>Lightning</uiType>
 </CustomApplication>

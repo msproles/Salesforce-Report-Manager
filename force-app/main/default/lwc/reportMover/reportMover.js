@@ -5,6 +5,7 @@ import moveReports from "@salesforce/apex/ReportMoveController.moveReports";
 import {
   toCsv,
   downloadCsv,
+  runInBatches,
   today,
   formatLastRun,
   reduceError
@@ -326,7 +327,7 @@ export default class ReportMover extends LightningElement {
     this.errorMessage = "";
     this.runState = "running";
     this.step = "results";
-    this.processBatch(0);
+    this.processRows();
   }
 
   handleStop() {
@@ -339,29 +340,25 @@ export default class ReportMover extends LightningElement {
     this.loadSource();
   }
 
-  // Sends one batch, then the next, until every report is done or the admin stops it.
-  processBatch(start) {
-    if (this.stopRequested || start >= this.reviewRows.length) {
-      this.finish();
-      return Promise.resolve();
-    }
-    const batch = this.reviewRows.slice(start, start + BATCH_SIZE);
-    return moveReports({
-      reportIds: batch.map((row) => row.id),
-      targetFolderId: this.toId
-    })
-      .then((results) => {
+  // Sends the reports in batches until every one is done or the admin stops it.
+  processRows() {
+    return runInBatches(this.reviewRows, BATCH_SIZE, {
+      send: (batch) =>
+        moveReports({
+          reportIds: batch.map((row) => row.id),
+          targetFolderId: this.toId
+        }),
+      record: (batch, results) => {
         const byId = new Map(results.map((result) => [result.id, result]));
         this.updateRows(batch.map((row) => fromResult(row, byId.get(row.id))));
-        return this.processBatch(start + BATCH_SIZE);
-      })
-      .catch((error) => {
-        // The call itself failed, so something is wrong for every batch. Stop rather than keep trying.
+      },
+      fail: (batch, error) => {
         const message = reduceError(error);
         this.updateRows(batch.map((row) => toResultRow(row, FAILED, message)));
         this.errorMessage = `Stopped because of an error: ${message}`;
-        this.finish();
-      });
+      },
+      shouldStop: () => this.stopRequested
+    }).then(() => this.finish());
   }
 
   updateRows(updated) {

@@ -138,11 +138,25 @@ Acceptance:
 
 As an admin, I want to change who can access several folders at once.
 
-- Select several folders.
-- Add a share for a user, role or group, with a level of View, Edit or Manage. Or remove an existing share.
-- Preview the change for every folder, then confirm, then a result line per folder.
+Mockup approved ([folder-sharing.html](mockups/folder-sharing.html)). Based on the
+[sharing spike](SPIKE-SHARING.md).
 
-Acceptance: sharing on each selected folder matches what the preview showed. Folders where the change fails are listed with the reason.
+- Select several folders. None start ticked. Public Reports is not listed, because it has no sharing.
+- Choose one action for one recipient (user, role, role and subordinates, or public group):
+  - Give or change access: View, Edit or Manage.
+  - Remove access.
+- Review every folder before changing anything: access now, access after, and what will happen (share added, level
+  changed, share removed, or no change and skipped).
+- Warnings: this changes who can see reports, and the folder's "Public" setting is not shown or changed.
+- The admin downloads a CSV of the current sharing on the selected folders before the change button turns on.
+- Folders change 10 at a time, with a progress bar and a Stop button, then a result line per folder.
+
+Acceptance:
+
+- Sharing on each selected folder matches what the review showed.
+- A failure on one folder does not stop the others, and shows the reason.
+- A folder that needs no change is not called.
+- Still to check: running as a non-admin.
 
 ## 6a. The app
 
@@ -162,7 +176,9 @@ Report Manager ships as its own **Lightning app** so admins can find it in the A
 ## 7. Access and safety
 
 - One permission set, `Report_Manager_Admin`, controls who can open the app and use its Apex classes.
-- The app can only affect reports and folders the signed-in user is allowed to see and change.
+- The app only acts on reports and folders the signed-in user can see. The change itself (delete, move, share)
+  runs as the **Run As** user set on the connection, so someone with the permission set can make changes their own
+  profile would not allow. **Give the permission set only to admins.**
 - Every destructive action has a preview, and delete has a CSV backup plus a typed confirmation.
 - No data leaves the org. Nothing is sent to external services.
 

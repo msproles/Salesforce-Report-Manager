@@ -2,15 +2,15 @@
 
 Latest run: 2026-12-16
 Tool: Salesforce Code Analyzer (`sf code-analyzer`) 5.17.0
-Scope: `force-app/` (Apex find, delete and move services and controllers, the screens, and their tests)
+Scope: `force-app/` (Apex find, delete, move and sharing services and controllers, the screens, and their tests)
 
 | Severity     | Count |
 | ------------ | ----- |
 | 1 (critical) | 0     |
 | 2 (high)     | 0     |
-| 3 (moderate) | 0     |
-| 4 (low)      | 43    |
-| 5 (info)     | 1     |
+| 3 (moderate) | 1     |
+| 4 (low)      | 56    |
+| 5 (info)     | 3     |
 
 Full reports from the latest run: [report.html](report.html) and [report.json](report.json).
 
@@ -28,12 +28,12 @@ None.
 
 ## Open Severity 3 to 5 findings
 
-| Rule                                 | Count | Where                       | Reason left open                                                                                                                                                                                                                                                |
-| ------------------------------------ | ----- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ApexUnitTestClassShouldHaveRunAs (4) | 43    | The Apex test classes       | These tests check query building, result mapping and the calls with a fake Salesforce response. None depend on who runs them. A test that runs as a non-admin user with the permission set is still to do, and needs real reports and folders to be meaningful. |
-| DetectCopyPasteForJavascript (5)     | 1     | The delete and move screens | The batch, progress and Stop logic is similar in both. It will be pulled into one shared part when the third screen (folder sharing) needs it, so the shared shape is based on three real uses.                                                                 |
+| Rule                                 | Count | Where                  | Reason left open                                                                                                                                                                                                        |
+| ------------------------------------ | ----- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CyclomaticComplexity (3)             | 1     | `ReportSharingService` | The total is spread over many small methods; no method is above 9. It could be split into search, read and change classes if it grows.                                                                                  |
+| ApexUnitTestClassShouldHaveRunAs (4) | 56    | The Apex test classes  | These tests check logic and calls with a fake Salesforce response, and do not depend on who runs them. A test that runs as a non-admin user with the permission set is still to do, and needs real reports and folders. |
+| DetectCopyPasteForJavascript (5)     | 3     | The screens            | The three screens share their batch loop (`runInBatches`). What is left is short result and progress code that differs in wording.                                                                                      |
 
 ## Fixed in the latest change
 
-- The ID check and error-message parsing used by both delete and move now live in one class, `ReportApi`.
-- CSV, date and error helpers used by the screens now live in `reportUtils`.
+- The batch, Stop and error loop used by all three screens now lives in `reportUtils`.

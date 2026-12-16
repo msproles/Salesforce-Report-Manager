@@ -1,0 +1,280 @@
+<template>
+  <div class="slds-page-header slds-var-m-bottom_medium">
+    <p class="slds-text-title_caps slds-text-color_weak">Report Manager</p>
+    <h1 class="slds-text-heading_medium">Folder sharing</h1>
+  </div>
+
+  <lightning-progress-indicator
+    class="slds-show slds-var-m-bottom_medium"
+    current-step={step}
+    type="path"
+  >
+    <lightning-progress-step
+      label="1. Choose"
+      value="choose"
+    ></lightning-progress-step>
+    <lightning-progress-step
+      label="2. Review and confirm"
+      value="review"
+    ></lightning-progress-step>
+    <lightning-progress-step
+      label="3. Results"
+      value="results"
+    ></lightning-progress-step>
+  </lightning-progress-indicator>
+
+  <template lwc:if={errorMessage}>
+    <div
+      class="slds-notify slds-notify_alert slds-alert_error slds-var-m-bottom_medium"
+      role="alert"
+      data-id="error"
+    >
+      {errorMessage}
+    </div>
+  </template>
+
+  <template lwc:if={isChoose}>
+    <lightning-card title="What to change">
+      <div class="slds-var-p-horizontal_medium">
+        <div class="slds-grid slds-wrap slds-gutters_small">
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+            <lightning-combobox
+              data-id="action"
+              label="Action"
+              value={action}
+              options={actionOptions}
+              onchange={handleActionChange}
+            ></lightning-combobox>
+          </div>
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+            <lightning-combobox
+              data-id="type"
+              label="Share with"
+              value={shareType}
+              options={typeOptions}
+              onchange={handleTypeChange}
+            ></lightning-combobox>
+          </div>
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+            <lightning-input
+              data-id="name"
+              type="search"
+              label="Name"
+              placeholder="Type at least 2 letters"
+              value={searchTerm}
+              onchange={handleSearch}
+            ></lightning-input>
+            <template for:each={matches} for:item="match">
+              <div key={match.value}>
+                <lightning-button
+                  class="match"
+                  variant="base"
+                  label={match.label}
+                  value={match.value}
+                  onclick={handlePick}
+                ></lightning-button>
+              </div>
+            </template>
+            <template lwc:if={noMatches}>
+              <p class="slds-text-body_small" data-id="noMatches">
+                No names match.
+              </p>
+            </template>
+          </div>
+          <template lwc:if={isGiving}>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+              <lightning-combobox
+                data-id="level"
+                label="Access"
+                value={level}
+                options={levelOptions}
+                onchange={handleLevelChange}
+              ></lightning-combobox>
+            </div>
+          </template>
+        </div>
+        <p
+          class="slds-text-body_small slds-text-color_weak slds-var-m-vertical_x-small"
+          data-id="picked"
+        >
+          {pickedText}
+        </p>
+      </div>
+    </lightning-card>
+
+    <lightning-card>
+      <div slot="title" data-id="summary">{folderSummary}</div>
+      <div class="slds-var-p-horizontal_medium">
+        <lightning-input
+          data-id="filter"
+          type="search"
+          label="Filter folders by name"
+          value={filterText}
+          onchange={handleFilter}
+        ></lightning-input>
+        <lightning-datatable
+          class="slds-show slds-var-m-top_small"
+          key-field="value"
+          data={shownFolders}
+          columns={folderColumns}
+          selected-rows={selectedIds}
+          onrowselection={handleRowSelection}
+        ></lightning-datatable>
+        <p
+          class="slds-text-body_small slds-text-color_weak slds-var-m-vertical_x-small"
+        >
+          Public Reports is not listed. Salesforce has no sharing for it.
+        </p>
+        <div class="slds-is-relative slds-var-m-bottom_small">
+          <template lwc:if={isLoading}>
+            <lightning-spinner
+              alternative-text="Loading"
+              size="small"
+            ></lightning-spinner>
+          </template>
+          <lightning-button
+            data-id="review"
+            variant="brand"
+            label={reviewLabel}
+            disabled={reviewDisabled}
+            onclick={handleReview}
+          ></lightning-button>
+        </div>
+      </div>
+    </lightning-card>
+  </template>
+
+  <template lwc:if={isReview}>
+    <lightning-card>
+      <div slot="title" data-id="reviewTitle">{reviewTitle}</div>
+      <div class="slds-var-p-horizontal_medium">
+        <div
+          class="slds-notify slds-notify_alert slds-alert_warning slds-var-m-bottom_x-small"
+          role="alert"
+        >
+          <strong>This changes who can see and change reports.</strong
+          >&nbsp;Removing or lowering access can lock people out, including you.
+        </div>
+        <div
+          class="slds-notify slds-notify_alert slds-alert_warning"
+          role="alert"
+        >
+          <strong>"Public" folder access is not shown or changed here.</strong
+          >&nbsp;A folder set to Public in its own settings stays open to
+          everyone it was open to.
+        </div>
+        <table
+          class="slds-table slds-table_cell-buffer slds-table_bordered slds-var-m-top_small"
+        >
+          <thead>
+            <tr>
+              <th scope="col">Folder</th>
+              <th scope="col">Access now</th>
+              <th scope="col">After</th>
+              <th scope="col">What happens</th>
+            </tr>
+          </thead>
+          <tbody>
+            <template for:each={reviewRows} for:item="row">
+              <tr key={row.id}>
+                <td class="slds-cell-wrap">{row.folder}</td>
+                <td>{row.now}</td>
+                <td>{row.after}</td>
+                <td class="slds-cell-wrap">{row.what}</td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+
+        <p class="slds-var-m-top_medium">
+          Download the current sharing first. It is your record for putting
+          things back. It lists every share on the selected folders, not only
+          the one being changed.
+        </p>
+        <div class="slds-var-m-top_x-small">
+          <lightning-button
+            data-id="download"
+            label="Download current sharing (CSV)"
+            onclick={handleDownloadSharing}
+          ></lightning-button>
+          <template lwc:if={backupFileName}>
+            <span class="slds-var-m-left_small slds-text-color_success"
+              >&#10003; Downloaded: {backupFileName}</span
+            >
+          </template>
+        </div>
+        <div class="slds-var-m-vertical_medium">
+          <lightning-button
+            data-id="back"
+            label="Back"
+            onclick={handleBack}
+          ></lightning-button>
+          <lightning-button
+            data-id="confirm"
+            class="slds-var-m-left_x-small"
+            variant="brand"
+            label={confirmLabel}
+            disabled={confirmDisabled}
+            onclick={handleConfirm}
+          ></lightning-button>
+        </div>
+      </div>
+    </lightning-card>
+  </template>
+
+  <template lwc:if={isResults}>
+    <lightning-card title="Results">
+      <div class="slds-var-p-horizontal_medium">
+        <p data-id="headline"><strong>{headline}</strong></p>
+        <div
+          class="slds-progress-bar slds-progress-bar_medium slds-var-m-vertical_x-small"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow={percent}
+        >
+          <span class={barClass} style={barStyle}></span>
+        </div>
+        <p class="slds-text-body_small slds-text-color_weak">{subtext}</p>
+        <lightning-datatable
+          class="slds-show slds-var-m-top_small"
+          key-field="id"
+          data={resultRows}
+          columns={resultColumns}
+          hide-checkbox-column
+        ></lightning-datatable>
+        <div class="slds-var-m-vertical_medium">
+          <template lwc:if={isRunning}>
+            <lightning-button
+              data-id="stop"
+              label={stopLabel}
+              disabled={stopRequested}
+              onclick={handleStop}
+            ></lightning-button>
+            <lightning-button
+              class="slds-var-m-left_x-small"
+              label="Download results CSV"
+              disabled
+            ></lightning-button>
+          </template>
+          <template lwc:else>
+            <lightning-button
+              data-id="downloadResults"
+              label="Download results CSV"
+              onclick={handleDownloadResults}
+            ></lightning-button>
+            <lightning-button
+              data-id="done"
+              class="slds-var-m-left_x-small"
+              variant="brand"
+              label="Back to Folder sharing"
+              onclick={handleDone}
+            ></lightning-button>
+          </template>
+        </div>
+      </div>
+    </lightning-card>
+  </template>
+
+  <a data-id="csvLink" class="slds-hide" href="#" download>Download</a>
+</template>
