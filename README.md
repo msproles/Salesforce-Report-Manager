@@ -2,13 +2,29 @@
 
 Helps Salesforce admins find reports nobody uses and clean them up in bulk.
 
+![Find Unused Reports, with three reports selected for bulk delete](docs/screenshots/find-unused-reports.png)
+
+## Screenshots
+
+**Move reports** from one folder to another in bulk:
+
+![Move Reports, listing the reports in the source folder](docs/screenshots/move-reports.png)
+
+**Change folder sharing** for a user, role or group across several folders:
+
+![Folder Sharing, choosing who gets access to which folders](docs/screenshots/folder-sharing.png)
+
+**The app** in Salesforce, with a tab for each job:
+
+![The Report Manager app and its three tabs](docs/screenshots/app.png)
+
 ## Why I built it
 
 Every org I've worked in ends up with hundreds of reports nobody runs. People leave, their reports stay, and
 folders fill up with copies and tests. Cleaning it up in Salesforce means opening reports one at a time. I wanted
 one place to find the unused ones and deal with them together.
 
-## What it will do
+## What it does
 
 - Find reports that haven't been run in a time frame you pick (for example, 6 months), including reports that were never run
 - Find reports created by inactive users
