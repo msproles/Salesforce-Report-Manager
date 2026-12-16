@@ -423,12 +423,12 @@ export default class FolderSharing extends LightningElement {
       send: (batch) =>
         changeSharing({
           folderIds: batch.map((row) => row.id),
-          change: {
+          changeJson: JSON.stringify({
             removing: !this.isGiving,
             shareType: this.shareType,
             recipientId: this.recipient.value,
             accessType: this.isGiving ? this.level : null
-          }
+          })
         }),
       record: (batch, results) => {
         const byId = new Map(results.map((item) => [item.folderId, item]));

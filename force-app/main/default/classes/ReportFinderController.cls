@@ -5,17 +5,24 @@
 public with sharing class ReportFinderController {
   /**
    * @description Finds reports that match the filters.
-   * @param filter What to look for: months not run, include never run, inactive creators only, folder.
+   * @param filterJson JSON text of the filters: months not run, include never run, inactive creators only, folder.
+   * Text is used because the fields of an object sent by a screen did not arrive.
    * @return The matching reports, and whether the search stopped at the row limit.
    */
   @AuraEnabled
-  public static ReportFinderService.Result findReports(
-    ReportFinderService.Filter filter
-  ) {
+  public static ReportFinderService.Result findReports(String filterJson) {
     try {
+      ReportFinderService.Filter filter = String.isBlank(filterJson)
+        ? null
+        : (ReportFinderService.Filter) JSON.deserialize(
+            filterJson,
+            ReportFinderService.Filter.class
+          );
       return ReportFinderService.find(filter);
     } catch (ReportFinderService.FinderException e) {
       throw friendly(e.getMessage());
+    } catch (JSONException e) {
+      throw friendly('The search could not be read.');
     }
   }
 

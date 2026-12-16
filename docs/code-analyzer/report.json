@@ -1,11 +1,11 @@
 {
   "runDir": "C:\\Users\\mspro\\GitHub\\Salesforce-Report-Manager\\",
   "violationCounts": {
-    "total": 60,
+    "total": 62,
     "sev1": 0,
     "sev2": 0,
     "sev3": 1,
-    "sev4": 56,
+    "sev4": 58,
     "sev5": 3
   },
   "versions": {
@@ -388,7 +388,47 @@
           "file": "force-app\\main\\default\\classes\\ReportFinderControllerTest.cls",
           "startLine": 62,
           "startColumn": 10,
-          "endLine": 65,
+          "endLine": 69,
+          "endColumn": 4
+        }
+      ],
+      "message": "Apex unit test classes should have at least one System.runAs() call",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas"
+      ]
+    },
+    {
+      "rule": "ApexUnitTestClassShouldHaveRunAs",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": ["Recommended", "BestPractices", "Apex"],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "force-app\\main\\default\\classes\\ReportFinderControllerTest.cls",
+          "startLine": 72,
+          "startColumn": 10,
+          "endLine": 75,
+          "endColumn": 4
+        }
+      ],
+      "message": "Apex unit test classes should have at least one System.runAs() call",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas"
+      ]
+    },
+    {
+      "rule": "ApexUnitTestClassShouldHaveRunAs",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": ["Recommended", "BestPractices", "Apex"],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "force-app\\main\\default\\classes\\ReportFinderControllerTest.cls",
+          "startLine": 78,
+          "startColumn": 10,
+          "endLine": 81,
           "endColumn": 4
         }
       ],
@@ -1148,7 +1188,7 @@
           "file": "force-app\\main\\default\\classes\\ReportSharingServiceTest.cls",
           "startLine": 336,
           "startColumn": 10,
-          "endLine": 381,
+          "endLine": 386,
           "endColumn": 4
         }
       ],

@@ -302,13 +302,13 @@ describe("c-folder-sharing", () => {
     expect(changeSharing.mock.calls.map((c) => c[0].folderIds.length)).toEqual([
       10, 10, 3
     ]);
-    expect(changeSharing.mock.calls[0][0].change).toEqual({
+    expect(JSON.parse(changeSharing.mock.calls[0][0].changeJson)).toEqual({
       removing: false,
       shareType: "group",
       recipientId: "g1",
       accessType: "view"
     });
-    // The ids are their own parameter: nested in the object they were lost on the way to Apex.
+    // The ids are their own parameter, and the rest is JSON text: a nested object was lost on the way to Apex.
     expect(changeSharing.mock.calls[0][0].folderIds).toHaveLength(10);
     expect(byId(element, "headline").textContent).toBe(
       "22 changed, 1 failed, 1 skipped"

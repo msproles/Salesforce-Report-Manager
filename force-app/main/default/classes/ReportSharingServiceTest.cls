@@ -340,7 +340,7 @@ private class ReportSharingServiceTest {
       'Changed',
       ReportSharingController.changeSharing(
           oneFolder(),
-          change(false, 'view')
+          JSON.serialize(change(false, 'view'))
         )[0]
         .status
     );
@@ -362,6 +362,11 @@ private class ReportSharingServiceTest {
     }
 
     List<String> messages = new List<String>();
+    try {
+      ReportSharingController.changeSharing(oneFolder(), '{oops');
+    } catch (AuraHandledException e) {
+      Assert.areEqual('The change could not be read.', e.getMessage());
+    }
     try {
       ReportSharingController.changeSharing(oneFolder(), null);
     } catch (AuraHandledException e) {

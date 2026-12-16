@@ -67,6 +67,10 @@ Open the debug log. You want `200` and a folder in the body.
 
 ## Common errors
 
+**"Salesforce returned status 301"** means your org's My Domain changed after this was set up. Update the address in
+both places: the **URL** on the Named Credential, and the **Identity Provider URL** on the External Credential. Check
+that the principal still has its Client ID and Secret afterwards.
+
 | Message                                                           | Fix                                                                                                       |
 | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | We couldn't access the credential(s)                              | The user doesn't have the `Report_Manager_Admin` permission set, or the External Credential name is wrong |

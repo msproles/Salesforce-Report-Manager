@@ -44,9 +44,9 @@ function flushPromises(rounds = 100) {
 
 // What the source and destination folders hold.
 function folderContents(source, destination = []) {
-  findReports.mockImplementation(({ filter }) =>
+  findReports.mockImplementation(({ filterJson }) =>
     Promise.resolve({
-      rows: filter.folderId === "from" ? source : destination,
+      rows: JSON.parse(filterJson).folderId === "from" ? source : destination,
       limitReached: false
     })
   );
