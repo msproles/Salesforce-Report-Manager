@@ -14,6 +14,10 @@
         <apexClass>ReportFinderController</apexClass>
         <enabled>true</enabled>
     </classAccesses>
+    <classAccesses>
+        <apexClass>ReportMoveController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <externalCredentialPrincipalAccesses>
         <enabled>true</enabled>
         <externalCredentialPrincipal
@@ -23,6 +27,10 @@
     <label>Report Manager Admin</label>
     <tabSettings>
         <tab>Find_Unused_Reports</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>Move_Reports</tab>
         <visibility>Visible</visibility>
     </tabSettings>
 </PermissionSet>

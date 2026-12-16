@@ -116,8 +116,7 @@ Acceptance:
 
 As an admin, I want to move every report from one folder to another in one step.
 
-Draft, waiting for mockup approval ([move-reports.html](mockups/move-reports.html)). Based on the
-[move spike](SPIKE-MOVE.md).
+Mockup approved ([move-reports.html](mockups/move-reports.html)). Based on the [move spike](SPIKE-MOVE.md).
 
 - Pick a source folder and a destination folder. They cannot be the same.
 - All reports in the source folder start ticked. Untick any to leave behind.

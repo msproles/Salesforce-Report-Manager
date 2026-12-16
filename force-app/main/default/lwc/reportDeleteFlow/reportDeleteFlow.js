@@ -1,8 +1,7 @@
 import { LightningElement, api } from "lwc";
 import deleteReports from "@salesforce/apex/ReportDeleteController.deleteReports";
+import { toCsv, downloadCsv, today, reduceError } from "c/reportUtils";
 
-// Tells Excel the file is UTF-8, so names with accents show correctly.
-const BOM = String.fromCharCode(0xfeff);
 const BATCH_SIZE = 25;
 const CONFIRM_WORD = "DELETE";
 
@@ -283,9 +282,7 @@ export default class ReportDeleteFlow extends LightningElement {
 
   download(fileName, csv) {
     const link = this.template.querySelector('[data-id="csvLink"]');
-    link.href = `data:text/csv;charset=utf-8,${encodeURIComponent(BOM + csv)}`;
-    link.download = fileName;
-    link.click();
+    downloadCsv(link, fileName, csv);
   }
 }
 
@@ -297,30 +294,4 @@ function toResultRow(row, status, details) {
     statusClass: STATUS_CLASSES[status],
     details
   };
-}
-
-function today() {
-  return new Date().toISOString().slice(0, 10);
-}
-
-function toCsv(header, records) {
-  return [header, ...records]
-    .map((record) => record.map(csvCell).join(","))
-    .join("\r\n");
-}
-
-// Report names are typed by people. A cell that starts with = + - @ can run as a formula in Excel,
-// so it gets a leading apostrophe.
-function csvCell(value) {
-  let text = value === null || value === undefined ? "" : String(value);
-  if (/^[=+\-@\t\r]/.test(text)) {
-    text = `'${text}`;
-  }
-  return `"${text.replace(/"/g, '""')}"`;
-}
-
-function reduceError(error) {
-  return (
-    error?.body?.message || error?.message || "Something went wrong. Try again."
-  );
 }
